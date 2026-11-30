@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Download, Mail, Trash2, Headphones, Play, Pause, RefreshCw, Volume2, Bell, CheckCircle2, AlertCircle } from 'lucide-react';
 import api from '../../services/api';
 import { Link } from 'react-router-dom';
@@ -9,6 +9,7 @@ export default function VoicemailPage() {
   const [capabilities, setCapabilities] = useState(null);
   const [boxes, setBoxes] = useState([]);
   const [messages, setMessages] = useState([]);
+  const [messageError, setMessageError] = useState('');
   const [boxId, setBoxId] = useState('');
   const [page, setPage] = useState(1);
   const [totalMessages, setTotalMessages] = useState(0);
@@ -19,11 +20,13 @@ export default function VoicemailPage() {
   const [loading, setLoading] = useState(true);
   const [library, setLibrary] = useState([]);
 
-  const refresh = async () => {
+  const refresh = useCallback(async () => {
+    setError('');
     try {
       const capRes = await api.get(`${base}/capabilities`);
-      const cap = capRes.data || { enabled: true };
+      const cap = capRes.data;
       setCapabilities(cap);
+      if (!cap.enabled) return;
       
       const [boxRes, messageRes, libraryRes] = await Promise.allSettled([
         api.get(`${base}/boxes`),
@@ -32,19 +35,20 @@ export default function VoicemailPage() {
       ]);
       
       if (boxRes.status === 'fulfilled') setBoxes(boxRes.value.data || []);
+      else setError(boxRes.reason?.response?.data?.message || 'Could not load mailboxes');
       if (messageRes.status === 'fulfilled') {
         setMessages(messageRes.value.data?.items || []);
         setTotalMessages(messageRes.value.data?.total || 0);
-      }
+        setMessageError('');
+      } else setMessageError(messageRes.reason?.response?.data?.message || 'Could not load voicemail messages');
       if (libraryRes.status === 'fulfilled') setLibrary(libraryRes.value.data?.files || []);
     } catch (e) {
       setError(e.response?.data?.message || 'Could not load voicemail details');
-      // If error occurs, still allow capabilities fallback so page does not hang on loading
-      setCapabilities(prev => prev || { enabled: true, boxLimit: 10, messageLimit: 20 });
+      setMessageError('Could not verify voicemail availability');
     } finally {
       setLoading(false);
     }
-  };
+  }, [boxId, page]);
 
   useEffect(() => {
     refresh();
@@ -52,7 +56,7 @@ export default function VoicemailPage() {
       refresh().catch(() => {});
     }, 30000);
     return () => window.clearInterval(timer);
-  }, [boxId, page]);
+  }, [refresh]);
 
   useEffect(() => () => { if (audioUrl) URL.revokeObjectURL(audioUrl); }, [audioUrl]);
 
@@ -117,6 +121,10 @@ export default function VoicemailPage() {
         <p className="text-sm font-bold text-slate-700 dark:text-slate-300">Loading voicemail console…</p>
       </div>
     );
+  }
+
+  if (!capabilities) {
+    return <div role="alert" className="p-8 text-rose-700">{error || 'Could not load voicemail details'} <button type="button" className="underline" onClick={refresh}>Retry</button></div>;
   }
 
   if (capabilities && !capabilities.enabled) {
@@ -316,7 +324,7 @@ export default function VoicemailPage() {
               <h2 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                 Voicemail Inbox
                 <span className="text-[11px] font-bold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/40 px-2 py-0.5 rounded-lg border border-teal-200/50 dark:border-teal-800/40 font-mono">
-                  {totalMessages}
+                  {messageError ? '—' : totalMessages}
                 </span>
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Caller recordings and audio transcripts</p>
@@ -335,7 +343,11 @@ export default function VoicemailPage() {
           </div>
         </div>
 
-        {messages.length === 0 ? (
+        {messageError ? (
+          <div role="alert" className="text-center py-12 text-sm font-bold text-rose-700 dark:text-rose-400">
+            {messageError}. <button type="button" className="underline" onClick={refresh}>Retry</button>
+          </div>
+        ) : messages.length === 0 ? (
           <div className="text-center py-12">
             <Headphones className="h-10 w-10 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
             <p className="text-sm font-bold text-slate-700 dark:text-slate-300">No voicemail messages</p>
