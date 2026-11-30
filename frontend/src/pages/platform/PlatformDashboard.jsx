@@ -411,7 +411,7 @@ const PlatformDashboard = () => {
                                             title={`DIDs: ${did}`}
                                         />
                                     </div>
-                                    <div className="flex items-center gap-5 mt-3 text-xs text-slate-600 dark:text-slate-400 font-medium">
+                                    <div className="flex flex-wrap items-center gap-3 sm:gap-5 mt-3 text-xs text-slate-600 dark:text-slate-400 font-medium">
                                         <div className="flex items-center gap-1.5">
                                             <span className="h-2.5 w-2.5 rounded-xs bg-blue-500" />
                                             <span>Extensions {ext}</span>
@@ -506,7 +506,7 @@ const PlatformDashboard = () => {
                 const endIdx = Math.min(page * rowsPerPage, totalCount || displayedTenants.length);
 
                 return (
-                    <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-6">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-5 sm:space-y-6">
                         {/* Top Controls: Filter Tabs on Left, Search + Filters on Right */}
                         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                             {/* Filter Tabs */}
@@ -563,7 +563,7 @@ const PlatformDashboard = () => {
                         </div>
 
                         {/* Table */}
-                        <div className="overflow-x-auto -mx-6 px-6">
+                        <div className="overflow-x-auto -mx-4 px-4 sm:-mx-6 sm:px-6">
                             <table className="w-full text-left border-collapse">
                                 <thead>
                                     <tr className="border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
@@ -966,9 +966,9 @@ const WalletModal = ({ tenant, onClose, onSubmit }) => {
     const [desc, setDesc] = useState('Admin adjustment');
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
             <div className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm transition-opacity" onClick={onClose}></div>
-            <div className="relative bg-white rounded-2xl shadow-xl ring-1 ring-gray-200 w-full max-w-md overflow-hidden transform transition-all">
+            <div className="relative bg-white rounded-2xl shadow-xl ring-1 ring-gray-200 w-full max-w-md max-h-[92dvh] overflow-y-auto transform transition-all">
                 <div className="px-6 py-5 border-b border-gray-100 bg-gray-50/50">
                     <h3 className="text-xl font-bold text-gray-900 tracking-tight">Manage Wallet: {tenant.name}</h3>
                 </div>

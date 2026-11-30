@@ -21,7 +21,7 @@ const PrivateLayout = ({ allowedRoles }) => {
             <CommandPalette />
             <ImpersonationBanner />
             <ZohoChatWidget />
-            <div className="flex flex-col h-screen bg-slate-50 dark:bg-[#030712] overflow-hidden relative">
+            <div className="flex flex-col h-[100dvh] bg-slate-50 dark:bg-[#030712] overflow-hidden relative">
                 {/* Ambient Decorative Background Waves matching reference */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
                     <div className="absolute -top-[20%] -left-[10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-br from-teal-200/25 via-emerald-100/15 to-transparent dark:from-teal-900/20 dark:via-emerald-950/15 blur-3xl opacity-70 animate-pulse duration-1000" />
@@ -33,7 +33,7 @@ const PrivateLayout = ({ allowedRoles }) => {
                 <Header />
 
                 {/* Main Content Area */}
-                <main className="flex-1 overflow-y-auto p-4 md:p-6 font-sans relative z-10">
+                <main className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-4 md:p-6 font-sans relative z-10">
                     <Outlet />
                 </main>
             </div>

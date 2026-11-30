@@ -16,13 +16,17 @@ const CreativeFormSidebar = ({
     children,
     className,
 }) => {
+    const isLgSplit = className?.includes('lg:w-');
+
     return (
         <div
             className={clsx(
-                "relative overflow-hidden flex flex-col justify-center p-7 sm:p-8 select-none shrink-0",
+                "relative overflow-hidden flex flex-col justify-center p-4 sm:p-5 md:p-6 lg:p-8 select-none shrink-0",
                 "bg-gradient-to-br from-primary-100/90 via-primary-50/75 to-emerald-100/80",
                 "dark:from-primary-950/75 dark:via-[#0c101c] dark:to-emerald-950/55",
-                "border-b md:border-b-0 md:border-r border-primary-200/60 dark:border-white/10",
+                isLgSplit
+                    ? "border-b lg:border-b-0 lg:border-r border-primary-200/60 dark:border-white/10"
+                    : "border-b md:border-b-0 md:border-r border-primary-200/60 dark:border-white/10",
                 className
             )}
         >
@@ -37,13 +41,13 @@ const CreativeFormSidebar = ({
             <div className="relative z-10 flex flex-col items-start">
                 {/* Top optional badge */}
                 {badge && (
-                    <span className="mb-5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider font-mono bg-white/80 dark:bg-white/10 text-primary-700 dark:text-primary-300 border border-primary-200/70 dark:border-white/15 shadow-2xs backdrop-blur-md">
+                    <span className="mb-2.5 md:mb-5 inline-flex items-center gap-1.5 px-2.5 md:px-3 py-0.5 md:py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider font-mono bg-white/80 dark:bg-white/10 text-primary-700 dark:text-primary-300 border border-primary-200/70 dark:border-white/15 shadow-2xs backdrop-blur-md">
                         {badge}
                     </span>
                 )}
 
-                {/* Centerpiece 3D Isometric Pedestal Illustration */}
-                <div className="w-full mb-5 flex items-center justify-center">
+                {/* Desktop/Tablet Full 3D Isometric Pedestal Illustration */}
+                <div className={clsx("w-full mb-5 items-center justify-center", isLgSplit ? "hidden lg:flex" : "hidden md:flex")}>
                     <div className="relative w-44 h-40 flex items-center justify-center">
                         {/* Floating mini decorative cubes */}
                         <div className="absolute top-3 left-2 w-4 h-4 rounded-md bg-gradient-to-br from-primary-300 to-primary-500 dark:from-primary-400 dark:to-primary-700 shadow-md rotate-12 opacity-80" />
@@ -64,18 +68,25 @@ const CreativeFormSidebar = ({
                     </div>
                 </div>
 
-                {/* Title, Subtitle & Optional Children directly below the pedestal logo */}
-                <div className="space-y-2 w-full">
-                    <h2 className="text-2xl sm:text-[26px] font-black tracking-tight text-slate-900 dark:text-white font-display leading-tight">
-                        {title}
-                    </h2>
-                    {subtitle && (
-                        <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300/85 leading-relaxed">
-                            {subtitle}
-                        </p>
-                    )}
-                    {children && <div className="pt-3">{children}</div>}
+                {/* Title, Subtitle & Optional Children (Compact horizontal pedestal badge on mobile/stacked view) */}
+                <div className={clsx("flex items-center gap-3.5 w-full", isLgSplit ? "lg:block" : "md:block")}>
+                    <div className={clsx("shrink-0 w-12 h-12 rounded-2xl bg-white/90 dark:bg-[#19223a]/95 border border-white dark:border-white/20 shadow-md flex items-center justify-center", isLgSplit ? "lg:hidden" : "md:hidden")}>
+                        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-500 to-emerald-500 flex items-center justify-center text-white shadow-sm">
+                            {Icon && <Icon className="w-4 h-4 stroke-[2.2]" />}
+                        </div>
+                    </div>
+                    <div className="space-y-1 md:space-y-2 w-full min-w-0">
+                        <h2 className="text-lg sm:text-xl md:text-[26px] font-black tracking-tight text-slate-900 dark:text-white font-display leading-tight">
+                            {title}
+                        </h2>
+                        {subtitle && (
+                            <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300/85 leading-relaxed">
+                                {subtitle}
+                            </p>
+                        )}
+                    </div>
                 </div>
+                {children && <div className="pt-2.5 md:pt-3 w-full">{children}</div>}
             </div>
         </div>
     );

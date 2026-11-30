@@ -156,14 +156,14 @@ const UserProfileModal = ({ isOpen, onClose }) => {
             <div className="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity" aria-hidden="true" />
 
             {/* Container */}
-            <div className="fixed inset-0 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+            <div className="fixed inset-0 flex items-center justify-center p-2 sm:p-6 overflow-y-auto">
                 <Dialog.Panel
                     className={`w-full ${
                         isAdmin ? 'max-w-2xl' : 'max-w-md'
-                    } rounded-2xl bg-white shadow-2xl border border-gray-100 flex flex-col max-h-[92vh] overflow-hidden transition-all`}
+                    } rounded-2xl bg-white shadow-2xl border border-gray-100 flex flex-col max-h-[94dvh] sm:max-h-[92dvh] overflow-hidden transition-all`}
                 >
                     {/* Header */}
-                    <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/75">
+                    <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-100 bg-gray-50/75">
                         <div className="flex items-center gap-2.5">
                             <div className="p-2 rounded-xl bg-indigo-50 border border-indigo-100/60 text-indigo-600">
                                 {isAdmin ? <Building2 size={20} /> : <User size={20} />}
@@ -198,7 +198,7 @@ const UserProfileModal = ({ isOpen, onClose }) => {
                     </div>
 
                     {/* Body */}
-                    <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-5">
+                    <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5">
                         {error && (
                             <div className="bg-rose-50 border border-rose-200 text-rose-700 p-3.5 rounded-xl text-xs font-semibold">
                                 {error}

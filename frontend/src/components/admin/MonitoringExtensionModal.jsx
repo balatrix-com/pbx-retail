@@ -87,8 +87,8 @@ const MonitoringExtensionModal = ({
     };
 
     return (
-        <div className="fixed inset-0 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center z-[70] p-4">
-            <div className="bg-white dark:bg-[#0c0e17] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col md:flex-row max-h-[92vh] animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center z-[70] p-2 sm:p-4">
+            <div className="bg-white dark:bg-[#0c0e17] rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl w-full max-w-3xl overflow-y-auto md:overflow-hidden flex flex-col md:flex-row max-h-[94dvh] sm:max-h-[92dvh] animate-in fade-in zoom-in-95 duration-200">
                 <CreativeFormSidebar
                     icon={Activity}
                     title={isEditing ? 'Edit Monitoring Settings' : 'Enable Monitoring'}
@@ -97,7 +97,7 @@ const MonitoringExtensionModal = ({
                     className="md:w-72"
                 />
 
-                <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+                <div className="flex-1 flex flex-col min-w-0 md:min-h-0 md:overflow-y-auto">
                     <div className="flex justify-end px-6 pt-5 pb-1">
                         <button
                             type="button"

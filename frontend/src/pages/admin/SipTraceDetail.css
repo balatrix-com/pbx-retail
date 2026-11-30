@@ -182,11 +182,18 @@
 @media (max-width: 800px) {
   .pbx-sip-detail-layer { padding: 0; }
   .pbx-sip-detail-shell { border-radius: 0; }
+  .pbx-sip-detail-header { padding: 12px 16px; min-height: 70px; gap: 12px; }
+  .pbx-sip-detail-header h2 { font-size: 17px; }
   .pbx-sip-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pbx-sip-inspector, .pbx-sip-raw-layout { grid-template-columns: minmax(0, 1fr); }
-  .pbx-sip-ladder-scroll { min-height: 420px; max-height: 55vh; }
+  .pbx-sip-ladder-scroll { min-height: 360px; max-height: 55vh; }
   .pbx-sip-raw-panel { border-left: 0; border-top: 1px solid rgba(13, 148, 136, 0.15); }
   .pbx-sip-message-list { max-height: 38vh; border-right: 0; }
+  .pbx-sip-raw-meta > div { grid-template-columns: 80px minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .pbx-sip-summary { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

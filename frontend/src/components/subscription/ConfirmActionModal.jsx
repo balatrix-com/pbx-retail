@@ -23,8 +23,8 @@ const ConfirmActionModal = ({
             {/* Backdrop */}
             <div className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity" aria-hidden="true" />
 
-            <div className="fixed inset-0 flex items-center justify-center p-4">
-                <Dialog.Panel className="mx-auto max-w-md w-full rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-2xl ring-1 ring-gray-900/10 dark:ring-slate-800 transition-all">
+            <div className="fixed inset-0 flex items-center justify-center p-3 sm:p-4">
+                <Dialog.Panel className="mx-auto max-w-md w-full rounded-2xl bg-white dark:bg-slate-900 p-4 sm:p-6 shadow-2xl ring-1 ring-gray-900/10 dark:ring-slate-800 transition-all max-h-[92dvh] overflow-y-auto">
                     
                     {/* Header */}
                     <div className="flex items-start justify-between">

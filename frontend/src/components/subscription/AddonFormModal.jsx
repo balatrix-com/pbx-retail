@@ -142,8 +142,8 @@ const AddonFormModal = ({ isOpen, onClose, onSuccess }) => {
             {/* Backdrop */}
             <div className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity" aria-hidden="true" />
 
-            <div className="fixed inset-0 flex items-center justify-center p-4 overflow-y-auto">
-                <Dialog.Panel className="mx-auto max-w-3xl w-full rounded-3xl bg-white dark:bg-[#0c0e17] border border-slate-200/80 dark:border-white/10 shadow-2xl transition-all max-h-[92vh] overflow-hidden flex flex-col md:flex-row p-0">
+            <div className="fixed inset-0 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+                <Dialog.Panel className="mx-auto max-w-3xl w-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0c0e17] border border-slate-200/80 dark:border-white/10 shadow-2xl transition-all max-h-[94dvh] sm:max-h-[92dvh] overflow-y-auto md:overflow-hidden flex flex-col md:flex-row p-0">
                     
                     {/* Left Visual Pedestal Sidebar */}
                     <CreativeFormSidebar
@@ -154,7 +154,7 @@ const AddonFormModal = ({ isOpen, onClose, onSuccess }) => {
                         className="md:w-64"
                     />
 
-                    <div className="flex-1 flex flex-col min-w-0 overflow-y-auto p-6">
+                    <div className="flex-1 flex flex-col min-w-0 md:min-h-0 md:overflow-y-auto p-4 sm:p-6">
                         <div className="flex justify-end pb-1">
                             <button
                                 type="button"

@@ -366,16 +366,16 @@ const AddEditPackageModal = ({ pkg, onClose, onSave, loading }) => {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
             <div className="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity animate-in fade-in" onClick={onClose}></div>
-            <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-                <header className="px-8 py-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+            <div className="relative bg-white rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92dvh] overflow-hidden flex flex-col animate-in zoom-in-95 duration-200">
+                <header className="px-4 sm:px-8 py-4 sm:py-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50 shrink-0">
                     <div className="flex items-center gap-3">
-                        <div className="bg-primary-100 p-2.5 rounded-2xl">
-                            <Briefcase className="text-primary-600 h-6 w-6" />
+                        <div className="bg-primary-100 p-2 sm:p-2.5 rounded-2xl">
+                            <Briefcase className="text-primary-600 h-5 w-5 sm:h-6 sm:w-6" />
                         </div>
                         <div>
-                            <h3 className="text-2xl font-black text-gray-900 tracking-tight">{pkg ? 'Edit' : 'New'} Package</h3>
+                            <h3 className="text-lg sm:text-2xl font-black text-gray-900 tracking-tight">{pkg ? 'Edit' : 'New'} Package</h3>
                             <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mt-0.5">Configuration Panel</p>
                         </div>
                     </div>
@@ -384,7 +384,7 @@ const AddEditPackageModal = ({ pkg, onClose, onSave, loading }) => {
                     </button>
                 </header>
 
-                <form onSubmit={handleSubmit} className="p-8 space-y-6 overflow-y-auto max-h-[75vh]">
+                <form onSubmit={handleSubmit} className="p-4 sm:p-8 space-y-5 sm:space-y-6 overflow-y-auto flex-1 min-h-0">
                     {/* Basic Info */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div className="space-y-1.5">

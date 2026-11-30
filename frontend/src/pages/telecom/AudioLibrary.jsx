@@ -193,6 +193,7 @@ const AudioLibrary = () => {
 
             {/* Files Table */}
             <div className="bg-white dark:bg-[#0c0d12] rounded-2xl border border-gray-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+                <div className="overflow-x-auto">
                 <table className="w-full divide-y divide-gray-100 dark:divide-white/5">
                     <thead className="bg-gray-50/75 dark:bg-white/[0.02]">
                         <tr>
@@ -244,6 +245,7 @@ const AudioLibrary = () => {
                         )}
                     </tbody>
                 </table>
+                </div>
 
                 <Pagination
                     page={page}
@@ -260,8 +262,8 @@ const AudioLibrary = () => {
 
             {/* Upload Modal */}
             {showUploadModal && (
-                <div className="fixed inset-0 bg-gray-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-                    <div className="bg-white dark:bg-[#0e0f17] rounded-3xl shadow-2xl border border-gray-200/80 dark:border-white/10 w-full max-w-md overflow-hidden transform transition-all">
+                <div className="fixed inset-0 bg-gray-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-2 sm:p-4">
+                    <div className="bg-white dark:bg-[#0e0f17] rounded-2xl sm:rounded-3xl shadow-2xl border border-gray-200/80 dark:border-white/10 w-full max-w-md max-h-[92dvh] overflow-y-auto transform transition-all">
                         <div className="px-6 py-5 border-b border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-white/[0.02] flex items-center justify-between">
                             <h3 className="text-lg font-bold text-gray-900 dark:text-white">Upload Audio</h3>
                             <button

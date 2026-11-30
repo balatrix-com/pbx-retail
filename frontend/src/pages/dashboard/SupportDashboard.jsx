@@ -70,7 +70,7 @@ const SupportDashboard = () => {
     return (
         <div className="w-full pb-12 space-y-8">
             {/* Header section with gradient and branding */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-900 via-primary-800 to-indigo-900 p-8 shadow-lg ring-1 ring-black/5">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-900 via-primary-800 to-indigo-900 p-5 sm:p-8 shadow-lg ring-1 ring-black/5">
                 <div className="absolute -right-32 -top-32 opacity-10">
                     <LifeBuoy size={400} />
                 </div>
@@ -81,10 +81,10 @@ const SupportDashboard = () => {
                                 Support Operations
                             </span>
                         </div>
-                        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+                        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
                             Hi, {user?.name || 'Support Agent'}
                         </h1>
-                        <p className="max-w-xl text-primary-100 text-lg">
+                        <p className="max-w-xl text-primary-100 text-sm sm:text-lg">
                             Monitor system health, assist tenants, and resolve technical issues.
                         </p>
                     </div>

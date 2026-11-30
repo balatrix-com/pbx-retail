@@ -668,7 +668,7 @@ const TenantWizard = ({ onClose, onSuccess }) => {
                     </label>
 
                     {/* Quick Preset Buttons */}
-                    <div className="grid grid-cols-4 gap-2 mb-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
                         {[0, 10, 25, 50].map((amt) => {
                             const isSelected = Number(walletAmount) === amt;
                             return (
@@ -937,7 +937,7 @@ const TenantWizard = ({ onClose, onSuccess }) => {
                 }
             `}</style>
             
-            <div className="bg-[#f8fafc] dark:bg-[#07090e] rounded-3xl shadow-2xl w-full max-w-6xl h-[88vh] max-h-[820px] overflow-hidden flex flex-col md:flex-row border border-slate-200/80 dark:border-white/10 ring-1 ring-black/5 dark:ring-white/5 transition-all">
+            <div className="bg-[#f8fafc] dark:bg-[#07090e] rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-6xl h-[94dvh] sm:h-[88dvh] max-h-[840px] overflow-hidden flex flex-col md:flex-row border border-slate-200/80 dark:border-white/10 ring-1 ring-black/5 dark:ring-white/5 transition-all">
                 {/* Left Visual Pedestal Sidebar */}
                 <CreativeFormSidebar
                     icon={Building2}
@@ -950,8 +950,8 @@ const TenantWizard = ({ onClose, onSuccess }) => {
                 {/* Right Main Wizard Column */}
                 <div className="flex-1 flex flex-col min-w-0 min-h-0">
                     {/* Horizontal Segmented Stepper with Close Button */}
-                    <div className="bg-white/95 dark:bg-[#0b0d14]/95 border-b border-slate-200/80 dark:border-white/10 px-6 py-3 shrink-0 backdrop-blur-md select-none flex items-center justify-between gap-4">
-                        <div className="flex items-center justify-between max-w-xl flex-1 gap-3">
+                    <div className="bg-white/95 dark:bg-[#0b0d14]/95 border-b border-slate-200/80 dark:border-white/10 px-3 sm:px-6 py-2.5 sm:py-3 shrink-0 backdrop-blur-md select-none flex items-center justify-between gap-2 sm:gap-4">
+                        <div className="flex items-center justify-between max-w-xl flex-1 gap-1.5 sm:gap-3 overflow-x-auto no-scrollbar">
                         {STEPS.map((step, idx) => {
                             const Icon = step.icon;
                             const isActive = currentStep === step.number;

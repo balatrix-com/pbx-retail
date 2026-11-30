@@ -1021,8 +1021,8 @@ const TenantSubscriptionsView = ({ onBrowseCatalog, onBrowsePlans }) => {
             {/* MODAL 1: Plan Activation Modal                                            */}
             {/* ========================================================================= */}
             {activationModal.isOpen && (
-                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 dark:border-slate-800 space-y-5">
+                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-gray-100 dark:border-slate-800 space-y-5 max-h-[92dvh] overflow-y-auto my-auto">
                         <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800">
                             <div className="flex items-center gap-2.5">
                                 <div className="p-2 rounded-xl bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400">
@@ -1072,7 +1072,7 @@ const TenantSubscriptionsView = ({ onBrowseCatalog, onBrowsePlans }) => {
                             </div>
 
                             {/* Duration Count & Unit */}
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label className="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1.5">
                                         Duration Count
@@ -1184,8 +1184,8 @@ const TenantSubscriptionsView = ({ onBrowseCatalog, onBrowsePlans }) => {
             {/* MODAL 2: Renewal Confirmation Modal                                       */}
             {/* ========================================================================= */}
             {renewalModal.isOpen && renewalModal.subscription && (
-                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 dark:border-slate-800 space-y-5">
+                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl border border-gray-100 dark:border-slate-800 space-y-5 max-h-[92dvh] overflow-y-auto my-auto">
                         <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800">
                             <div className="flex items-center gap-2.5">
                                 <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
@@ -1253,8 +1253,8 @@ const TenantSubscriptionsView = ({ onBrowseCatalog, onBrowsePlans }) => {
             {/* MODAL 3: Asset Reassignment Modal                                         */}
             {/* ========================================================================= */}
             {reassignModal.isOpen && (
-                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 dark:border-slate-800 space-y-5">
+                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl border border-gray-100 dark:border-slate-800 space-y-5 max-h-[92dvh] overflow-y-auto my-auto">
                         <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800">
                             <div className="flex items-center gap-2.5">
                                 <div className="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
@@ -1334,8 +1334,8 @@ const TenantSubscriptionsView = ({ onBrowseCatalog, onBrowsePlans }) => {
             {/* MODAL 4: Subscription History Timeline Modal                              */}
             {/* ========================================================================= */}
             {historyModal.isOpen && (
-                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 dark:border-slate-800 space-y-4">
+                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-gray-100 dark:border-slate-800 space-y-4 max-h-[92dvh] overflow-y-auto my-auto">
                         <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800">
                             <div className="flex items-center gap-2.5">
                                 <div className="p-2 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400">

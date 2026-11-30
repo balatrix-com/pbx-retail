@@ -345,7 +345,7 @@ const CdrsPage = () => {
     return (
         <div className="space-y-7 w-full pb-16 animate-in fade-in duration-300 max-w-7xl mx-auto">
             {/* Header section */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-8 text-white shadow-xl shadow-teal-900/15">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-5 sm:p-8 text-white shadow-xl shadow-teal-900/15">
                 <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 rounded-full bg-white/10 blur-2xl pointer-events-none" />
                 <div className="relative z-10 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
                     <div className="space-y-1.5 max-w-2xl">
@@ -353,8 +353,8 @@ const CdrsPage = () => {
                             <History size={14} className="text-teal-200" />
                             <span>Voice Call Logs & Audio Archival</span>
                         </div>
-                        <div className="flex items-center gap-3">
-                            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                            <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight">
                                 Call Detail Records (CDRs)
                             </h1>
                             <span className="inline-flex items-center rounded-full bg-white/20 px-3 py-0.5 text-xs font-black text-white border border-white/30 backdrop-blur-sm">
@@ -397,7 +397,7 @@ const CdrsPage = () => {
                         )}
 
                         {/* Quick Date Presets */}
-                        <div className="inline-flex items-center p-1 rounded-2xl bg-white/15 border border-white/25 shadow-sm backdrop-blur-md">
+                        <div className="inline-flex flex-wrap items-center p-1 rounded-2xl bg-white/15 border border-white/25 shadow-sm backdrop-blur-md">
                             {['today', '7days', '30days', 'month'].map((p) => (
                                 <button
                                     key={p}

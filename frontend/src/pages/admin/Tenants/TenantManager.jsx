@@ -110,13 +110,13 @@ const TenantManager = ({ tenantId, initialTenant, onClose }) => {
     );
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5">
             <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md transition-opacity" onClick={onClose} />
             
-            <div className="relative bg-[#f8fafc] dark:bg-[#07090e] rounded-3xl shadow-2xl w-[1080px] max-w-[95vw] h-[720px] max-h-[90vh] overflow-hidden flex flex-col border border-slate-200/80 dark:border-white/10 ring-1 ring-black/5 dark:ring-white/5 transition-all">
+            <div className="relative bg-[#f8fafc] dark:bg-[#07090e] rounded-2xl sm:rounded-3xl shadow-2xl w-[1080px] max-w-[96vw] sm:max-w-[95vw] h-[92dvh] sm:h-[720px] max-h-[92dvh] overflow-hidden flex flex-col border border-slate-200/80 dark:border-white/10 ring-1 ring-black/5 dark:ring-white/5 transition-all">
                 
                 {/* Header Banner - Spacious with smooth multi-stop color fade */}
-                <div className="relative overflow-hidden bg-gradient-to-r from-primary-600 via-primary-400 to-emerald-400 dark:from-primary-950 dark:via-primary-800 dark:to-emerald-900 px-7 py-6 sm:px-8 sm:py-7 text-white border-b border-primary-300/30 dark:border-primary-500/20 shrink-0">
+                <div className="relative overflow-hidden bg-gradient-to-r from-primary-600 via-primary-400 to-emerald-400 dark:from-primary-950 dark:via-primary-800 dark:to-emerald-900 px-4 py-4 sm:px-8 sm:py-7 text-white border-b border-primary-300/30 dark:border-primary-500/20 shrink-0">
                     <div className="absolute -top-12 -right-12 w-80 h-80 rounded-full bg-white/20 dark:bg-primary-400/15 blur-3xl pointer-events-none" />
                     <div className="absolute -bottom-16 left-1/3 w-72 h-72 rounded-full bg-emerald-200/25 dark:bg-emerald-500/10 blur-3xl pointer-events-none" />
                     
@@ -168,7 +168,7 @@ const TenantManager = ({ tenantId, initialTenant, onClose }) => {
                 </div>
 
                 {/* Top Horizontal Pill Navigation Bar */}
-                <div className="bg-white/95 dark:bg-[#0b0d14]/95 border-b border-slate-200/80 dark:border-white/10 px-6 py-2.5 shrink-0 backdrop-blur-md z-10 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
+                <div className="bg-white/95 dark:bg-[#0b0d14]/95 border-b border-slate-200/80 dark:border-white/10 px-3 sm:px-6 py-2.5 shrink-0 backdrop-blur-md z-10 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
                     <div className="flex items-center gap-1.5 p-1 bg-slate-100/80 dark:bg-white/[0.04] rounded-2xl border border-slate-200/60 dark:border-white/5">
                         {TABS.map(tab => {
                             const Icon = tab.icon;
@@ -196,7 +196,7 @@ const TenantManager = ({ tenantId, initialTenant, onClose }) => {
                 </div>
 
                 {/* Tab Content Canvas */}
-                <div className="flex-1 min-h-0 overflow-y-auto p-5 sm:p-6 bg-[#f8fafc] dark:bg-[#06080d]">
+                <div className="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-6 bg-[#f8fafc] dark:bg-[#06080d]">
                     {activeTab === 'overview' && (<OverviewTab tenant={tenant} subscription={subscription} />)}
                     {activeTab === 'wallet' && <WalletTab tenant={tenant} onUpdate={handleRefresh} />}
                     {activeTab === 'extensions' && <ExtensionsTab tenant={tenant} onUpdate={handleRefresh} />}
@@ -645,9 +645,9 @@ const ExtensionsTab = ({ tenant, onUpdate }) => {
             )}
 
             {showAdd && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4">
                     <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md transition-opacity" onClick={() => setShowAdd(false)} />
-                    <div className="relative bg-white dark:bg-[#0c0e17] rounded-3xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col border border-slate-200/80 dark:border-white/10 ring-1 ring-black/5 p-6 z-10">
+                    <div className="relative bg-white dark:bg-[#0c0e17] rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-md max-h-[92dvh] overflow-y-auto flex flex-col border border-slate-200/80 dark:border-white/10 ring-1 ring-black/5 p-4 sm:p-6 z-10">
                         <div className="flex justify-between items-center mb-5 pb-3 border-b border-slate-100 dark:border-white/5">
                             <div>
                                 <h4 className="text-lg font-black text-slate-900 dark:text-white tracking-tight font-display">Provision Extension</h4>

@@ -466,22 +466,22 @@ const InviteModal = ({ onClose, onInvite }) => {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
             <div className="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" onClick={onClose}></div>
-            <div className="relative bg-white rounded-[2.5rem] shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200 ring-1 ring-white/20">
-                <header className="px-10 py-8 border-b border-gray-50 flex items-center justify-between bg-white">
-                    <div className="flex items-center gap-4">
-                        <div className="bg-primary-50 p-3 rounded-2xl">
-                            <Mail className="text-primary-600 h-6 w-6" />
+            <div className="relative bg-white rounded-2xl sm:rounded-[2.5rem] shadow-2xl w-full max-w-md max-h-[92dvh] overflow-y-auto animate-in zoom-in-95 duration-200 ring-1 ring-white/20">
+                <header className="px-5 sm:px-10 py-5 sm:py-8 border-b border-gray-50 flex items-center justify-between bg-white">
+                    <div className="flex items-center gap-3 sm:gap-4">
+                        <div className="bg-primary-50 p-2.5 sm:p-3 rounded-2xl">
+                            <Mail className="text-primary-600 h-5 w-5 sm:h-6 sm:w-6" />
                         </div>
-                        <h3 className="text-2xl font-black text-gray-900 tracking-tight">{inviteLink ? 'Invite Sent' : 'Team Invite'}</h3>
+                        <h3 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">{inviteLink ? 'Invite Sent' : 'Team Invite'}</h3>
                     </div>
                     <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-xl transition-all">
                         <X size={24} className="text-gray-400" />
                     </button>
                 </header>
 
-                <div className="p-10 bg-white">
+                <div className="p-5 sm:p-10 bg-white">
                     {inviteLink ? (
                         <div className="space-y-8">
                             <div className="bg-emerald-50 border border-emerald-100 p-6 rounded-3xl">

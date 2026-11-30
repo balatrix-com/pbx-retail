@@ -422,14 +422,14 @@ const CarriersGatewaysPage = () => {
             ) : (
                 /* INBOUND TAB CONTENT */
                 <div className="space-y-4">
-                    <div className="flex justify-between items-center">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
                         <div>
                             <h2 className="text-base sm:text-lg font-bold text-gray-800 dark:text-white">Inbound Trunks & ACL</h2>
                             <p className="text-xs text-gray-500 dark:text-gray-400">Add source IPs for your carriers and choose how their inbound DIDs are normalized.</p>
                         </div>
                         <button
                             onClick={() => { setEditingInbound(null); setInboundForm({ ipAddress: '', port: 5060, tag: '' }); setShowInboundModal(true); }}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white px-3.5 py-2 text-xs font-bold shadow-xs transition-all active:scale-95 cursor-pointer"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white px-3.5 py-2 text-xs font-bold shadow-xs transition-all active:scale-95 cursor-pointer self-start sm:self-auto shrink-0"
                         >
                             <Plus size={15} /> Add IP Address
                         </button>
@@ -453,7 +453,7 @@ const CarriersGatewaysPage = () => {
                             No inbound whitelisted IP addresses configured. Click 'Add IP Address' to configure.
                         </div>
                     ) : (
-                        <div className="bg-white dark:bg-[#0c0d12] rounded-2xl border border-gray-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+                        <div className="bg-white dark:bg-[#0c0d12] rounded-2xl border border-gray-200/80 dark:border-white/10 shadow-xs overflow-x-auto">
                             <table className="w-full text-xs">
                                 <thead>
                                     <tr className="text-left text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-white/5 bg-gray-50/75 dark:bg-[#12131a] uppercase text-[10px] font-extrabold tracking-wider">
@@ -509,8 +509,8 @@ const CarriersGatewaysPage = () => {
 
             {/* Carrier Modal */}
             {showCarrierModal && (
-                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-                    <div className="bg-white p-6 rounded-lg w-96 shadow-xl transform scale-100 transition-all animate-fadeIn">
+                <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50 p-3 sm:p-4">
+                    <div className="bg-white dark:bg-[#0c0d12] p-5 sm:p-6 rounded-2xl w-full max-w-md max-h-[90dvh] overflow-y-auto shadow-xl transform scale-100 transition-all animate-fadeIn">
                         <h2 className="text-xl font-bold mb-4 text-gray-900">{editingCarrier ? 'Edit Carrier' : 'New Carrier'}</h2>
                         <div className="mb-4">
                             <label className="block text-sm font-medium mb-1 text-gray-700">Carrier Name</label>
@@ -532,20 +532,22 @@ const CarriersGatewaysPage = () => {
 
             {/* Endpoint Modal */}
             {showEndpointModal && (
-                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-                    <div className="bg-white p-6 rounded-lg w-[500px] max-h-[90vh] overflow-y-auto shadow-xl animate-fadeIn">
-                        <h2 className="text-xl font-bold mb-4 text-gray-900">{editingEndpoint ? 'Edit Endpoint' : 'New Endpoint'}</h2>
+                <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50 p-3 sm:p-4">
+                    <div className="bg-white dark:bg-[#0c0d12] p-5 sm:p-6 rounded-2xl w-full max-w-lg max-h-[90dvh] overflow-y-auto shadow-xl animate-fadeIn">
+                        <h2 className="text-xl font-bold mb-4 text-gray-900">
+                            {editingEndpoint ? 'Edit Endpoint' : 'New Endpoint'}
+                        </h2>
                         <div className="space-y-4">
                             <div>
                                 <label className="block text-sm font-medium mb-1 text-gray-700">Name</label>
                                 <input type="text" className="w-full border p-2 rounded focus:ring-2 focus:ring-blue-100 outline-none" value={endpointForm.name} onChange={e => setEndpointForm({ ...endpointForm, name: e.target.value })} />
                             </div>
-                            <div className="flex gap-4">
+                            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                                 <div className="flex-1">
                                     <label className="block text-sm font-medium mb-1 text-gray-700">SIP Host / IP</label>
                                     <input type="text" className="w-full border p-2 rounded focus:ring-2 focus:ring-blue-100 outline-none" value={endpointForm.sipHost} onChange={e => setEndpointForm({ ...endpointForm, sipHost: e.target.value })} />
                                 </div>
-                                <div className="w-24">
+                                <div className="w-full sm:w-28">
                                     <label className="block text-sm font-medium mb-1 text-gray-700">Port</label>
                                     <input type="number" className="w-full border p-2 rounded focus:ring-2 focus:ring-blue-100 outline-none" value={endpointForm.sipPort} onChange={e => setEndpointForm({ ...endpointForm, sipPort: parseInt(e.target.value) })} />
                                 </div>
@@ -604,8 +606,8 @@ const CarriersGatewaysPage = () => {
 
             {/* Inbound ACL Modal */}
             {showInboundModal && (
-                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-                    <div className="bg-white p-6 rounded-lg w-[400px] shadow-xl animate-fadeIn">
+                <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50 p-3 sm:p-4">
+                    <div className="bg-white dark:bg-[#0c0d12] p-5 sm:p-6 rounded-2xl w-full max-w-md max-h-[90dvh] overflow-y-auto shadow-xl animate-fadeIn">
                         <h2 className="text-xl font-bold mb-4 text-gray-900">{editingInbound ? 'Edit Whitelisted IP' : 'Whitelist Inbound IP'}</h2>
                         <div className="space-y-4">
                             <div>
@@ -618,7 +620,7 @@ const CarriersGatewaysPage = () => {
                                     onChange={e => setInboundForm({ ...inboundForm, tag: e.target.value })}
                                 />
                             </div>
-                            <div className="flex gap-4">
+                            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                                 <div className="flex-1">
                                     <label className="block text-sm font-medium mb-1 text-gray-700">IP Address</label>
                                     <input
@@ -629,7 +631,7 @@ const CarriersGatewaysPage = () => {
                                         onChange={e => setInboundForm({ ...inboundForm, ipAddress: e.target.value })}
                                     />
                                 </div>
-                                <div className="w-28">
+                                <div className="w-full sm:w-28">
                                     <label className="block text-sm font-medium mb-1 text-gray-700">Port</label>
                                     <input
                                         type="number"

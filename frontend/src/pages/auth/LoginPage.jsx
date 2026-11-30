@@ -118,15 +118,15 @@ const LoginPage = () => {
             </div>
 
             {/* Right Panel - Login Form */}
-            <div className="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-20 xl:px-24 bg-white lg:bg-transparent shadow-2xl lg:shadow-none z-10">
+            <div className="flex-1 flex flex-col justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-20 xl:px-24 bg-white lg:bg-transparent shadow-2xl lg:shadow-none z-10">
                 <div className="mx-auto w-full max-w-sm lg:max-w-md">
-                    <div className="mb-10 text-center lg:text-left flex flex-col items-center lg:items-start">
+                    <div className="mb-8 sm:mb-10 text-center lg:text-left flex flex-col items-center lg:items-start">
                         <img
                             src={getMediaUrl(branding.logoMain)}
                             alt={`${branding.name} Command Center`}
-                            className="h-32 md:h-40 w-auto mb-8 lg:mb-10 object-contain bg-transparent"
+                            className="h-20 sm:h-28 md:h-36 w-auto mb-5 sm:mb-8 lg:mb-10 object-contain bg-transparent"
                         />
-                        <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 mb-2">
+                        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 mb-2">
                             {showForgotPassword ? 'Reset password' : 'Welcome back'}
                         </h2>
                         <p className="text-sm text-gray-500 font-medium">

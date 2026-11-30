@@ -44,8 +44,8 @@ const AddonPurchaseModal = ({ isOpen, onClose, quote, customerId, onSuccess }) =
             {/* Backdrop */}
             <div className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity" aria-hidden="true" />
 
-            <div className="fixed inset-0 flex items-center justify-center p-4">
-                <Dialog.Panel className="mx-auto max-w-lg w-full rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-2xl ring-1 ring-gray-900/10 dark:ring-slate-800 transition-all">
+            <div className="fixed inset-0 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+                <Dialog.Panel className="mx-auto max-w-lg w-full rounded-2xl bg-white dark:bg-slate-900 p-4 sm:p-6 shadow-2xl ring-1 ring-gray-900/10 dark:ring-slate-800 transition-all max-h-[92dvh] overflow-y-auto my-auto">
                     
                     {/* Header */}
                     <div className="flex justify-between items-center pb-4 border-b border-gray-100 dark:border-slate-800">
@@ -104,7 +104,7 @@ const AddonPurchaseModal = ({ isOpen, onClose, quote, customerId, onSuccess }) =
                         </div>
 
                         {/* Financial Metrics Grid */}
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {/* Remaining Cycle Days */}
                             <div className="p-3.5 rounded-xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-800/40">
                                 <div className="flex items-center gap-1.5 text-xs font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider mb-1">

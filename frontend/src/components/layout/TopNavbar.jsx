@@ -35,6 +35,192 @@ import {
     Voicemail
 } from 'lucide-react';
 
+export const getRoleNavItems = (role, user) => {
+    // Allow Call Monitoring for Super Admins, explicit monitoringEnabled users, or admins by default
+    const canMonitor = user?.role === 'SUPER_ADMIN' || user?.role === 'ADMIN' || Boolean(user?.monitoringEnabled);
+
+    let items = [];
+    switch (role) {
+        case 'SUPER_ADMIN':
+            items = [
+                {
+                    name: 'Dashboard',
+                    icon: LayoutDashboard,
+                    hasSubmenu: true,
+                    subItems: [
+                        { name: 'Overview', href: '/platform', icon: LayoutGrid },
+                    ]
+                },
+                {
+                    name: 'Tenant & User Management',
+                    icon: Building2,
+                    hasSubmenu: true,
+                    subItems: [
+                        { name: 'Tenants', href: '/tenants', icon: Building2 },
+                        { name: 'User Management', href: '/super-admin/users', icon: Users },
+                    ]
+                },
+                {
+                    name: 'Telephony & Call Operations',
+                    icon: PhoneCall,
+                    hasSubmenu: true,
+                    subItems: [
+                        { name: 'Extension Status', href: '/admin/extension-status', icon: Radio },
+                        { name: 'Call Monitoring', href: '/monitoring', icon: Activity },
+                        { name: 'Call Records', href: '/cdrs', icon: History },
+                        { name: 'SIP Traces', href: '/super-admin/sip-traces', icon: ScrollText },
+                    ]
+                },
+                {
+                    name: 'Billing & Subscription',
+                    icon: CreditCard,
+                    hasSubmenu: true,
+                    subItems: [
+                        { name: 'Plan Catalog', href: '/super-admin/plans', icon: Briefcase },
+                        { name: 'Rate Cards', href: '/super-admin/rate-cards', icon: CreditCard },
+                        { name: 'Subscriptions', href: '/super-admin/subscriptions', icon: CreditCard },
+                        { name: 'Revenue', href: '/revenue', icon: DollarSign },
+                    ]
+                },
+                {
+                    name: 'System Administration & Insights',
+                    icon: Shield,
+                    hasSubmenu: true,
+                    subItems: [
+                        { name: 'Analytics', href: '/analytics', icon: BarChart3 },
+                        { name: 'Audit Logs', href: '/admin/audit-logs', icon: ScrollText },
+                        { name: 'System Settings', href: '/settings', icon: Settings },
+                    ]
+                },
+            ];
+            break;
+        case 'ADMIN':
+            items = [
+                {
+                    name: 'Dashboard',
+                    icon: LayoutDashboard,
+                    hasSubmenu: true,
+                    subItems: [
+                        { name: 'Overview', href: '/dashboard', icon: LayoutGrid },
+                    ]
+                },
+                {
+                    name: 'User & Account Management',
+                    icon: Users,
+                    hasSubmenu: true,
+                    subItems: [
+                        { name: 'User Management', href: '/users', icon: Users },
+                    ]
+                },
+                {
+                    name: 'Telephony & Call Operations',
+                    icon: PhoneCall,
+                    hasSubmenu: true,
+                    subItems: [
+                        { name: 'Phone Numbers', href: '/telecom/phone-numbers', icon: Phone },
+                        { name: 'Extension Settings', href: '/extensions', icon: Settings },
+                        { name: 'Extension Status', href: '/extensions/status', icon: Radio },
+                        { name: 'Ring Groups', href: '/telecom/ring-groups', icon: UserCheck },
+                        { name: 'IVR Menus', href: '/telecom/ivrs', icon: ListTree },
+                        { name: 'Voicemail', href: '/telecom/voicemail', icon: Voicemail },
+                        { name: 'Audio Library', href: '/telecom/audio', icon: Music },
+                        { name: 'DID Forwards', href: '/telecom/did-forwards', icon: PhoneForwarded },
+                        { name: 'Trunks & Carriers', href: '/telecom/trunks', icon: Server },
+                        { name: 'Operational Schedules', href: '/telecom/schedules', icon: Clock },
+                        { name: 'Call Monitoring', href: '/monitoring', icon: Activity },
+                        { name: 'Call Records', href: '/cdrs', icon: History },
+                        { name: 'SIP Traces', href: '/telecom/sip-traces', icon: ScrollText },
+                    ]
+                },
+                {
+                    name: 'Wallet & Analytics',
+                    icon: CreditCard,
+                    hasSubmenu: true,
+                    subItems: [
+                        { name: 'Wallet', href: '/wallet', icon: Wallet },
+                        { name: 'Analytics', href: '/analytics', icon: BarChart3 },
+                    ]
+                },
+            ];
+            break;
+        case 'SUPPORT':
+            items = [
+                {
+                    name: 'Dashboard',
+                    icon: LayoutDashboard,
+                    hasSubmenu: true,
+                    subItems: [
+                        { name: 'Overview', href: '/dashboard', icon: LayoutGrid },
+                    ]
+                },
+                {
+                    name: 'Telephony & Call Routing',
+                    icon: PhoneCall,
+                    hasSubmenu: true,
+                    subItems: [
+                        { name: 'Phone Numbers', href: '/telecom/phone-numbers', icon: Phone },
+                        { name: 'Extension Settings', href: '/telecom/extensions', icon: Settings },
+                        { name: 'Extension Status', href: '/telecom/extensions/status', icon: Radio },
+                        { name: 'Ring Groups', href: '/telecom/ring-groups', icon: UserCheck },
+                        { name: 'IVR Menus', href: '/telecom/ivrs', icon: ListTree },
+                        { name: 'Voicemail', href: '/telecom/voicemail', icon: Voicemail },
+                        { name: 'Audio Library', href: '/telecom/audio', icon: Music },
+                        { name: 'DID Forwards', href: '/telecom/did-forwards', icon: PhoneForwarded },
+                        { name: 'Operational Schedules', href: '/telecom/schedules', icon: Clock },
+                    ]
+                },
+                {
+                    name: 'Call Operations',
+                    icon: Activity,
+                    hasSubmenu: true,
+                    subItems: [
+                        { name: 'Call Monitoring', href: '/monitoring', icon: Activity },
+                        { name: 'Call Records', href: '/cdrs', icon: History },
+                    ]
+                },
+            ];
+            break;
+        default:
+            items = [];
+    }
+
+    items = items.map(item => item.hasSubmenu
+        ? {
+            ...item,
+            subItems: item.subItems.filter(subItem => {
+                if (!canMonitor && subItem.name === 'Call Monitoring') return false;
+                return true;
+            })
+        }
+        : item).filter(item => !item.hasSubmenu || item.subItems.length > 0);
+
+    if (role !== 'SUPER_ADMIN') {
+        const features = user?.tenant?.tenantFeatures || {
+            ivrEnabled: true,
+            ringGroupEnabled: true,
+            schedulerEnabled: true,
+            didForwardEnabled: true,
+            monitorEnabled: true,
+        };
+
+        items = items.map(item => item.hasSubmenu
+            ? {
+                ...item,
+                subItems: item.subItems.filter(subItem => {
+                    if (!features.ivrEnabled && subItem.name === 'IVR Menus') return false;
+                    if (!features.ringGroupEnabled && subItem.name === 'Ring Groups') return false;
+                    if (!features.schedulerEnabled && ['Schedules', 'Operational Schedules', 'Operational Time'].includes(subItem.name)) return false;
+                    if (!features.didForwardEnabled && subItem.name === 'DID Forwards') return false;
+                    if (!features.monitorEnabled && subItem.name === 'Call Monitoring') return false;
+                    return true;
+                })
+            }
+            : item).filter(item => !item.hasSubmenu || item.subItems.length > 0);
+    }
+
+    return items;
+};
+
 const TopNavbar = ({ inline = false }) => {
     const { user } = useAuth();
     const location = useLocation();
@@ -77,193 +263,7 @@ const TopNavbar = ({ inline = false }) => {
         setActiveMenu(null);
     }, [location.pathname]);
 
-    const getNavItems = (role) => {
-        // Allow Call Monitoring for Super Admins, explicit monitoringEnabled users, or admins by default
-        const canMonitor = user?.role === 'SUPER_ADMIN' || user?.role === 'ADMIN' || Boolean(user?.monitoringEnabled);
-
-        let items = [];
-        switch (role) {
-            case 'SUPER_ADMIN':
-                items = [
-                    {
-                        name: 'Dashboard',
-                        icon: LayoutDashboard,
-                        hasSubmenu: true,
-                        subItems: [
-                            { name: 'Overview', href: '/platform', icon: LayoutGrid },
-                        ]
-                    },
-                    {
-                        name: 'Tenant & User Management',
-                        icon: Building2,
-                        hasSubmenu: true,
-                        subItems: [
-                            { name: 'Tenants', href: '/tenants', icon: Building2 },
-                            { name: 'User Management', href: '/super-admin/users', icon: Users },
-                        ]
-                    },
-                    {
-                        name: 'Telephony & Call Operations',
-                        icon: PhoneCall,
-                        hasSubmenu: true,
-                        subItems: [
-                            { name: 'Extension Status', href: '/admin/extension-status', icon: Radio },
-                            { name: 'Call Monitoring', href: '/monitoring', icon: Activity },
-                            { name: 'Call Records', href: '/cdrs', icon: History },
-                            { name: 'SIP Traces', href: '/super-admin/sip-traces', icon: ScrollText },
-                        ]
-                    },
-                    {
-                        name: 'Billing & Subscription',
-                        icon: CreditCard,
-                        hasSubmenu: true,
-                        subItems: [
-                            { name: 'Plan Catalog', href: '/super-admin/plans', icon: Briefcase },
-                            { name: 'Rate Cards', href: '/super-admin/rate-cards', icon: CreditCard },
-                            { name: 'Subscriptions', href: '/super-admin/subscriptions', icon: CreditCard },
-                            { name: 'Revenue', href: '/revenue', icon: DollarSign },
-                        ]
-                    },
-                    {
-                        name: 'System Administration & Insights',
-                        icon: Shield,
-                        hasSubmenu: true,
-                        subItems: [
-                            { name: 'Analytics', href: '/analytics', icon: BarChart3 },
-                            { name: 'Audit Logs', href: '/admin/audit-logs', icon: ScrollText },
-                            { name: 'System Settings', href: '/settings', icon: Settings },
-                        ]
-                    },
-                ];
-                break;
-            case 'ADMIN':
-                items = [
-                    {
-                        name: 'Dashboard',
-                        icon: LayoutDashboard,
-                        hasSubmenu: true,
-                        subItems: [
-                            { name: 'Overview', href: '/dashboard', icon: LayoutGrid },
-                        ]
-                    },
-                    {
-                        name: 'User & Account Management',
-                        icon: Users,
-                        hasSubmenu: true,
-                        subItems: [
-                            { name: 'User Management', href: '/users', icon: Users },
-                        ]
-                    },
-                    {
-                        name: 'Telephony & Call Operations',
-                        icon: PhoneCall,
-                        hasSubmenu: true,
-                        subItems: [
-                            { name: 'Phone Numbers', href: '/telecom/phone-numbers', icon: Phone },
-                            { name: 'Extension Settings', href: '/extensions', icon: Settings },
-                            { name: 'Extension Status', href: '/extensions/status', icon: Radio },
-                            { name: 'Ring Groups', href: '/telecom/ring-groups', icon: UserCheck },
-                            { name: 'IVR Menus', href: '/telecom/ivrs', icon: ListTree },
-                            { name: 'Voicemail', href: '/telecom/voicemail', icon: Voicemail },
-                            { name: 'Audio Library', href: '/telecom/audio', icon: Music },
-                            { name: 'DID Forwards', href: '/telecom/did-forwards', icon: PhoneForwarded },
-                            { name: 'Trunks & Carriers', href: '/telecom/trunks', icon: Server },
-                            { name: 'Operational Schedules', href: '/telecom/schedules', icon: Clock },
-                            { name: 'Call Monitoring', href: '/monitoring', icon: Activity },
-                            { name: 'Call Records', href: '/cdrs', icon: History },
-                            { name: 'SIP Traces', href: '/telecom/sip-traces', icon: ScrollText },
-                        ]
-                    },
-                    {
-                        name: 'Wallet & Analytics',
-                        icon: CreditCard,
-                        hasSubmenu: true,
-                        subItems: [
-                            { name: 'Wallet', href: '/wallet', icon: Wallet },
-                            { name: 'Analytics', href: '/analytics', icon: BarChart3 },
-                        ]
-                    },
-                ];
-                break;
-            case 'SUPPORT':
-                items = [
-                    {
-                        name: 'Dashboard',
-                        icon: LayoutDashboard,
-                        hasSubmenu: true,
-                        subItems: [
-                            { name: 'Overview', href: '/dashboard', icon: LayoutGrid },
-                        ]
-                    },
-                    {
-                        name: 'Telephony & Call Routing',
-                        icon: PhoneCall,
-                        hasSubmenu: true,
-                        subItems: [
-                            { name: 'Phone Numbers', href: '/telecom/phone-numbers', icon: Phone },
-                            { name: 'Extension Settings', href: '/telecom/extensions', icon: Settings },
-                            { name: 'Extension Status', href: '/telecom/extensions/status', icon: Radio },
-                            { name: 'Ring Groups', href: '/telecom/ring-groups', icon: UserCheck },
-                            { name: 'IVR Menus', href: '/telecom/ivrs', icon: ListTree },
-                            { name: 'Voicemail', href: '/telecom/voicemail', icon: Voicemail },
-                            { name: 'Audio Library', href: '/telecom/audio', icon: Music },
-                            { name: 'DID Forwards', href: '/telecom/did-forwards', icon: PhoneForwarded },
-                            { name: 'Operational Schedules', href: '/telecom/schedules', icon: Clock },
-                        ]
-                    },
-                    {
-                        name: 'Call Operations',
-                        icon: Activity,
-                        hasSubmenu: true,
-                        subItems: [
-                            { name: 'Call Monitoring', href: '/monitoring', icon: Activity },
-                            { name: 'Call Records', href: '/cdrs', icon: History },
-                        ]
-                    },
-                ];
-                break;
-            default:
-                items = [];
-        }
-
-        items = items.map(item => item.hasSubmenu
-            ? {
-                ...item,
-                subItems: item.subItems.filter(subItem => {
-                    if (!canMonitor && subItem.name === 'Call Monitoring') return false;
-                    return true;
-                })
-            }
-            : item).filter(item => !item.hasSubmenu || item.subItems.length > 0);
-
-        if (role !== 'SUPER_ADMIN') {
-            const features = user?.tenant?.tenantFeatures || {
-                ivrEnabled: true,
-                ringGroupEnabled: true,
-                schedulerEnabled: true,
-                didForwardEnabled: true,
-                monitorEnabled: true,
-            };
-
-            items = items.map(item => item.hasSubmenu
-                ? {
-                    ...item,
-                    subItems: item.subItems.filter(subItem => {
-                        if (!features.ivrEnabled && subItem.name === 'IVR Menus') return false;
-                        if (!features.ringGroupEnabled && subItem.name === 'Ring Groups') return false;
-                        if (!features.schedulerEnabled && ['Schedules', 'Operational Schedules', 'Operational Time'].includes(subItem.name)) return false;
-                        if (!features.didForwardEnabled && subItem.name === 'DID Forwards') return false;
-                        if (!features.monitorEnabled && subItem.name === 'Call Monitoring') return false;
-                        return true;
-                    })
-                }
-                : item).filter(item => !item.hasSubmenu || item.subItems.length > 0);
-        }
-
-        return items;
-    };
-
-    const navItems = getNavItems(role);
+    const navItems = getRoleNavItems(role, user);
 
     return (
         <nav
@@ -273,11 +273,11 @@ const TopNavbar = ({ inline = false }) => {
                 "select-none",
                 inline
                     ? "flex items-center"
-                    : "w-full bg-white dark:bg-[#0c0d12] border-b border-gray-200/80 dark:border-white/10 px-4 md:px-6 z-30 sticky top-16 shadow-xs"
+                    : "w-full z-30"
             )}
             onMouseLeave={handleMouseLeave}
         >
-            <div className={clsx("flex items-center gap-1 sm:gap-1.5 relative", !inline && "py-2")}>
+            <div className={clsx("flex items-center gap-1 sm:gap-2 relative", !inline && "w-full max-w-7xl mx-auto justify-between px-1 md:px-2 py-1.5 overflow-x-auto no-scrollbar")}>
                 {navItems.map((item) => {
                     const Icon = item.icon;
 
@@ -295,7 +295,7 @@ const TopNavbar = ({ inline = false }) => {
                                     type="button"
                                     onClick={() => setActiveMenu(prev => prev === item.name ? null : item.name)}
                                     className={clsx(
-                                        "flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-extrabold transition-all duration-200 outline-none whitespace-nowrap cursor-pointer",
+                                        "flex items-center gap-1.5 lg:gap-2 px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-xl text-xs lg:text-sm font-extrabold transition-all duration-200 outline-none whitespace-nowrap cursor-pointer",
                                         isSubActive || isThisOpen
                                             ? "bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/40 shadow-xs"
                                             : "text-slate-700 hover:text-slate-900 dark:text-slate-200 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-white/[0.04] border border-transparent"
@@ -334,27 +334,43 @@ const TopNavbar = ({ inline = false }) => {
 
                 {/* Dropdown Flyout Panel */}
                 {activeMenu && (
-                    <div className="fixed left-4 right-4 sm:left-6 sm:right-6 top-16 z-50 pointer-events-none animate-in fade-in slide-in-from-top-1 duration-150">
+                    <div className={clsx(
+                        "fixed left-4 right-4 sm:left-6 sm:right-6 z-50 pointer-events-none animate-in fade-in slide-in-from-top-1 duration-150",
+                        inline ? "top-16" : "top-[104px]"
+                    )}>
                         <div
                             className="max-w-7xl mx-auto pt-2 pointer-events-auto"
                             onMouseEnter={() => handleMouseEnter(activeMenu)}
                             onMouseLeave={handleMouseLeave}
                         >
-                            <div className="rounded-3xl bg-white/95 dark:bg-[#0f1118]/95 border border-gray-200/90 dark:border-white/15 shadow-2xl p-6 sm:p-7 backdrop-blur-2xl">
+                            <div className="rounded-3xl bg-white/95 dark:bg-[#0f1118]/95 border border-gray-200/90 dark:border-white/15 shadow-2xl p-5 sm:p-6 lg:p-7 backdrop-blur-2xl max-h-[calc(100dvh-120px)] overflow-y-auto">
                             {/* Grid of all categories and their sub-items */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-7 divide-y sm:divide-y-0 sm:divide-x divide-gray-100 dark:divide-white/5">
-                                {navItems.filter(item => item.hasSubmenu).map((cat, idx) => {
+                            {(() => {
+                                const submenuCats = navItems.filter(item => item.hasSubmenu);
+                                const hasWideCat = submenuCats.some(c => c.subItems.length > 6);
+                                const gridLayoutClass = !hasWideCat && submenuCats.length === 5
+                                    ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-5"
+                                    : !hasWideCat && submenuCats.length === 4
+                                        ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+                                        : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-12";
+
+                                return (
+                            <div className={clsx("grid gap-5 sm:gap-6 lg:gap-7 divide-y sm:divide-y-0 lg:divide-x divide-gray-100 dark:divide-white/5", gridLayoutClass)}>
+                                {submenuCats.map((cat, idx) => {
                                     const CatIcon = cat.icon;
                                     const isAnySubActive = cat.subItems.some(sub => location.pathname.startsWith(sub.href));
                                     const isWideColumn = cat.subItems.length > 6;
+                                    const colSpanClass = hasWideCat
+                                        ? (isWideColumn ? "lg:col-span-6" : (submenuCats.length <= 3 ? "lg:col-span-3" : "lg:col-span-2"))
+                                        : "";
 
                                     return (
                                         <div
                                             key={cat.name}
                                             className={clsx(
                                                 "flex flex-col gap-3",
-                                                isWideColumn ? "lg:col-span-4" : "lg:col-span-2",
-                                                idx > 0 && "sm:pl-7 pt-4 sm:pt-0"
+                                                colSpanClass,
+                                                idx > 0 && "lg:pl-6 pt-4 sm:pt-0"
                                             )}
                                         >
                                             {/* Column Header */}
@@ -380,7 +396,7 @@ const TopNavbar = ({ inline = false }) => {
                                             {/* Submenu Item Links */}
                                             <div className={clsx(
                                                 "flex flex-col gap-1.5",
-                                                cat.subItems.length > 6 && "grid grid-cols-2 gap-x-2 gap-y-1.5"
+                                                cat.subItems.length > 6 && "grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-1.5"
                                             )}>
                                                 {cat.subItems.map((sub) => {
                                                     const isSubItemActive = location.pathname === sub.href;
@@ -420,6 +436,8 @@ const TopNavbar = ({ inline = false }) => {
                                     );
                                 })}
                             </div>
+                                );
+                            })()}
                         </div>
                         </div>
                     </div>

@@ -296,7 +296,7 @@ const MonitoringPage = () => {
     return (
         <div className="w-full pb-16 space-y-7 animate-in fade-in duration-300 max-w-7xl mx-auto">
             {/* Header Section */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-8 text-white shadow-xl shadow-teal-900/15">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-5 sm:p-8 text-white shadow-xl shadow-teal-900/15">
                 <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 rounded-full bg-white/10 blur-2xl pointer-events-none" />
                 <div className="relative z-10 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
                     <div className="space-y-1.5 max-w-2xl">
@@ -556,7 +556,7 @@ const MonitoringPage = () => {
                                         </div>
 
                                         {/* Details Grid */}
-                                        <div className="grid grid-cols-2 gap-2 text-xs font-mono">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                                             {isSuperAdmin && call.tenantId && (
                                                 <div className="col-span-2 flex justify-between items-center bg-gray-50/50 dark:bg-white/[0.02] px-3 py-2 rounded-lg border border-gray-100 dark:border-white/5">
                                                     <span className="text-gray-400 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">

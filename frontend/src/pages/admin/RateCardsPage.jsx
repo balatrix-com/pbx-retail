@@ -767,9 +767,9 @@ const AddEditRateCardModal = ({ card, onClose, onSave, loading }) => {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
             <div className="fixed inset-0 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm transition-opacity animate-in fade-in" onClick={onClose}></div>
-            <div className="relative bg-white dark:bg-[#0c0e17] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col md:flex-row max-h-[92vh] animate-in zoom-in-95 duration-200">
+            <div className="relative bg-white dark:bg-[#0c0e17] rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl w-full max-w-4xl overflow-y-auto md:overflow-hidden flex flex-col md:flex-row max-h-[94dvh] sm:max-h-[92dvh] animate-in zoom-in-95 duration-200">
                 {/* Left Visual Pedestal Sidebar */}
                 <CreativeFormSidebar
                     icon={CreditCard}
@@ -779,14 +779,14 @@ const AddEditRateCardModal = ({ card, onClose, onSave, loading }) => {
                     className="md:w-72"
                 />
 
-                <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-                    <div className="flex justify-end px-6 pt-5 pb-1">
+                <div className="flex-1 flex flex-col min-w-0 md:min-h-0 md:overflow-y-auto">
+                    <div className="flex justify-end px-4 sm:px-6 pt-3 sm:pt-5 pb-1">
                         <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-white/10 rounded-xl transition-colors cursor-pointer text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="Close">
                             <X size={20} />
                         </button>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="px-7 pb-7 pt-2 space-y-6">
+                    <form onSubmit={handleSubmit} className="px-4 sm:px-7 pb-6 sm:pb-7 pt-2 space-y-5 sm:space-y-6">
                     {/* Basic Info Container */}
                     <div className="p-5 rounded-2xl bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/70 dark:border-white/5 space-y-4">
                         <div className="flex items-center gap-2">
@@ -959,9 +959,9 @@ const AddEditRecRateCardModal = ({ card, onClose, onSave, loading }) => {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
             <div className="fixed inset-0 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm transition-opacity animate-in fade-in" onClick={onClose}></div>
-            <div className="relative bg-white dark:bg-[#0c0e17] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col md:flex-row max-h-[92vh] animate-in zoom-in-95 duration-200">
+            <div className="relative bg-white dark:bg-[#0c0e17] rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl w-full max-w-4xl overflow-y-auto md:overflow-hidden flex flex-col md:flex-row max-h-[94dvh] sm:max-h-[92dvh] animate-in zoom-in-95 duration-200">
                 <CreativeFormSidebar
                     icon={CreditCard}
                     title={`${card ? 'Edit' : 'New'} Recording Rate Card`}
@@ -970,14 +970,14 @@ const AddEditRecRateCardModal = ({ card, onClose, onSave, loading }) => {
                     className="md:w-72"
                 />
 
-                <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-                    <div className="flex justify-end px-6 pt-5 pb-1">
+                <div className="flex-1 flex flex-col min-w-0 md:min-h-0 md:overflow-y-auto">
+                    <div className="flex justify-end px-4 sm:px-6 pt-3 sm:pt-5 pb-1">
                         <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-white/10 rounded-xl transition-colors cursor-pointer text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="Close">
                             <X size={20} />
                         </button>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="px-7 pb-7 pt-2 space-y-6">
+                    <form onSubmit={handleSubmit} className="px-4 sm:px-7 pb-6 sm:pb-7 pt-2 space-y-5 sm:space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {!card && (
                             <div className="space-y-1.5">

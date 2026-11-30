@@ -155,11 +155,11 @@ const AnalyticsPage = () => {
             <div className="w-full pb-12 space-y-6 animate-pulse">
                 <div className="h-8 bg-gray-200 rounded-xl w-1/3" />
                 <div className="h-24 bg-gray-200 rounded-2xl w-full" />
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {[...Array(4)].map((_, i) => <div key={i} className="h-36 bg-gray-200 rounded-2xl" />)}
                 </div>
                 <div className="h-72 bg-gray-200 rounded-2xl" />
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="h-72 bg-gray-200 rounded-2xl" />
                     <div className="h-72 bg-gray-200 rounded-2xl" />
                 </div>
@@ -176,7 +176,7 @@ const AnalyticsPage = () => {
             {/* ── Header ── */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 flex items-center gap-3">
+                    <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 flex items-center gap-3">
                         <TrendingUp className="h-7 w-7 text-primary-600" />
                         Analytics Dashboard
                     </h1>

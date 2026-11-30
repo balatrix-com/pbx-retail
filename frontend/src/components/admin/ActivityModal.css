@@ -67,6 +67,7 @@
 .activity-log {
     max-height: 500px;
     overflow-y: auto;
+    overflow-x: auto;
 }
 
 .activity-log table {
@@ -117,4 +118,21 @@
 .pagination-controls span {
     font-size: 0.875rem;
     color: #666;
+}
+
+@media (max-width: 640px) {
+    .modal {
+        padding: 1.25rem;
+        width: 94%;
+        max-height: 92dvh;
+    }
+
+    .modal-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+        gap: 0.5rem;
+    }
 }

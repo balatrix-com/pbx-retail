@@ -449,10 +449,10 @@ const SuperAdminUsers = () => {
 
             {/* Redesigned Wallet Update Modal */}
             {showWalletModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
                     <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md transition-opacity" onClick={() => setShowWalletModal(false)} />
-                    <div className="relative bg-white dark:bg-[#0c0e17] rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200/80 dark:border-white/10 ring-1 ring-black/5 animate-in zoom-in-95 duration-200">
-                        <div className="p-7">
+                    <div className="relative bg-white dark:bg-[#0c0e17] rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-md max-h-[92dvh] overflow-y-auto border border-slate-200/80 dark:border-white/10 ring-1 ring-black/5 animate-in zoom-in-95 duration-200">
+                        <div className="p-5 sm:p-7">
                             <div className="flex items-center gap-3.5 mb-6 pb-4 border-b border-slate-100 dark:border-white/5">
                                 <div className="bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 p-3 rounded-2xl border border-emerald-100 dark:border-emerald-500/20 shadow-xs">
                                     <Wallet className="h-6 w-6" />

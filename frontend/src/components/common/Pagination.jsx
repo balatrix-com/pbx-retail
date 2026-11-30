@@ -54,9 +54,9 @@ const Pagination = ({
     };
 
     return (
-        <div className={clsx("flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-3.5 border-t border-gray-100 dark:border-white/5 bg-transparent", className)}>
+        <div className={clsx("flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 px-3 sm:px-6 py-3.5 border-t border-gray-100 dark:border-white/5 bg-transparent", className)}>
             {/* Left: Showing X–Y of Z items */}
-            <div className="text-xs sm:text-sm text-gray-500 dark:text-slate-400">
+            <div className="text-xs sm:text-sm text-gray-500 dark:text-slate-400 text-center sm:text-left">
                 Showing{' '}
                 <span className="font-bold text-gray-800 dark:text-gray-200">
                     {start}–{end}
@@ -69,7 +69,7 @@ const Pagination = ({
             </div>
 
             {/* Right: Rows per page + Prev/Next + Page buttons */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
                 {/* Rows per page selector */}
                 <div className="flex items-center gap-2">
                     <span className="text-xs sm:text-sm text-gray-500 dark:text-slate-400 whitespace-nowrap">

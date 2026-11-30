@@ -321,10 +321,10 @@ export default function SubscriptionsPage() {
       )}
 
       {(activation || renewing || moving) && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
-          <section role="dialog" aria-modal="true" aria-labelledby="subscription-dialog-title" className="bg-white dark:bg-[#0c0e17] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl p-0 w-full max-w-lg max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 animate-in fade-in">
+          <section role="dialog" aria-modal="true" aria-labelledby="subscription-dialog-title" className="bg-white dark:bg-[#0c0e17] rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl p-0 w-full max-w-lg max-h-[92dvh] overflow-hidden flex flex-col animate-in zoom-in-95 duration-200">
             {/* Modal Header */}
-            <div className="p-6 border-b border-slate-100 dark:border-white/5 bg-gradient-to-r from-teal-500/10 via-emerald-500/5 to-transparent flex items-center justify-between">
+            <div className="p-4 sm:p-6 border-b border-slate-100 dark:border-white/5 bg-gradient-to-r from-teal-500/10 via-emerald-500/5 to-transparent flex items-center justify-between shrink-0">
               <div>
                 <h2 id="subscription-dialog-title" className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                   {activation ? 'Activate Subscription' : renewing ? 'Confirm Renewal' : 'Move Asset'}
@@ -341,7 +341,7 @@ export default function SubscriptionsPage() {
               </button>
             </div>
 
-            <div className="p-6 space-y-4 overflow-y-auto max-h-[75vh]">
+            <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
               {error && (
                 <div role="alert" className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40 text-xs font-bold text-rose-700 dark:text-rose-400">
                   {error}
@@ -364,7 +364,7 @@ export default function SubscriptionsPage() {
                       </select>
                     </label>
 
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                         Duration *
                         <input 

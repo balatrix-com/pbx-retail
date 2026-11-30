@@ -100,16 +100,16 @@ const GlobalAnalyticsDashboard = () => {
     return (
         <div className="w-full pb-16 space-y-7 animate-in fade-in duration-300 max-w-7xl mx-auto">
             {/* Header Banner */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-8 text-white shadow-xl shadow-teal-900/15">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-5 sm:p-8 text-white shadow-xl shadow-teal-900/15">
                 <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-                <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 sm:gap-6">
                     <div className="space-y-1.5 max-w-2xl">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold tracking-wide border border-white/20">
                             <BarChart3 size={14} className="text-teal-200" />
                             <span>System Insights & Traffic Dynamics</span>
                         </div>
-                        <div className="flex items-center gap-3">
-                            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                            <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight">
                                 Global Analytics & Telemetry
                             </h1>
                             <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-black bg-white/20 text-white border border-white/30 backdrop-blur-sm">
@@ -121,14 +121,14 @@ const GlobalAnalyticsDashboard = () => {
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                         {/* Tenant Selector Dropdown */}
-                        <div className="relative bg-white/15 hover:bg-white/20 border border-white/25 shadow-sm rounded-2xl flex items-center px-3.5 py-2 gap-2 backdrop-blur-md">
+                        <div className="relative bg-white/15 hover:bg-white/20 border border-white/25 shadow-sm rounded-2xl flex items-center px-3 sm:px-3.5 py-2 gap-2 backdrop-blur-md max-w-full">
                             <Building2 className="h-4 w-4 text-teal-200 shrink-0" />
                             <select
                                 value={selectedTenant}
                                 onChange={(e) => setSelectedTenant(e.target.value)}
-                                className="bg-transparent text-xs font-bold text-white pr-6 py-0.5 focus:outline-none cursor-pointer border-none ring-0 appearance-none font-sans"
+                                className="bg-transparent text-xs font-bold text-white pr-6 py-0.5 focus:outline-none cursor-pointer border-none ring-0 appearance-none font-sans max-w-[165px] sm:max-w-xs truncate"
                             >
                                 <option value="all" className="text-slate-900">🌐 All Tenants</option>
                                 {tenantList.map((t) => (
@@ -176,7 +176,7 @@ const GlobalAnalyticsDashboard = () => {
 
             {/* Error Notification if backend analytics service is down */}
             {error && (
-                <div className="platform-panel-dark rounded-2xl p-4 border border-amber-200 dark:border-amber-800/50 bg-amber-50/50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 shadow-xs flex items-start justify-between gap-3">
+                <div className="platform-panel-dark rounded-2xl p-4 border border-amber-200 dark:border-amber-800/50 bg-amber-50/50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 shadow-xs flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div className="flex items-start gap-3">
                         <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                         <div>

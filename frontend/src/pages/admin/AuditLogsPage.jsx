@@ -233,14 +233,14 @@ const AuditLogsPage = () => {
 
             {/* Metadata Modal */}
             {selectedLog && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
                     <div className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm transition-opacity" onClick={() => setSelectedLog(null)}></div>
-                    <div className="relative bg-white dark:bg-[#0c0d12] rounded-2xl shadow-2xl border border-gray-200 dark:border-white/10 w-full max-w-2xl overflow-hidden transform transition-all">
-                        <div className="px-6 py-5 border-b border-gray-100 dark:border-white/10 bg-gray-50/50 dark:bg-[#12131a] flex items-center gap-3">
+                    <div className="relative bg-white dark:bg-[#0c0d12] rounded-2xl shadow-2xl border border-gray-200 dark:border-white/10 w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden transform transition-all">
+                        <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-gray-100 dark:border-white/10 bg-gray-50/50 dark:bg-[#12131a] flex items-center gap-3 shrink-0">
                             <FileJson className="text-primary-600 dark:text-primary-400" size={22} />
-                            <h3 className="text-lg font-bold text-gray-900 dark:text-white tracking-tight">Audit Event Metadata</h3>
+                            <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white tracking-tight">Audit Event Metadata</h3>
                         </div>
-                        <div className="p-6">
+                        <div className="p-4 sm:p-6 overflow-y-auto flex-1 min-h-0">
                             <div className="bg-gray-950 p-4 rounded-xl border border-gray-800 overflow-auto max-h-[500px]">
                                 <pre className="text-xs font-mono text-emerald-400 leading-relaxed">
                                     {JSON.stringify(selectedLog, null, 2)}

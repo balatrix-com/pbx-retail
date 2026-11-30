@@ -64,8 +64,8 @@ const RoutingModal = ({ isOpen, onClose, phoneNumber, tfn, onSave }) => {
         <Dialog open={isOpen} onClose={onClose} className="relative z-50">
             <div className="fixed inset-0 bg-black/30" aria-hidden="true" />
 
-            <div className="fixed inset-0 flex items-center justify-center p-4">
-                <Dialog.Panel className="mx-auto max-w-md w-full rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-gray-900/5">
+            <div className="fixed inset-0 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+                <Dialog.Panel className="mx-auto max-w-md w-full rounded-2xl bg-white p-4 sm:p-6 shadow-2xl ring-1 ring-gray-900/5 max-h-[92dvh] overflow-y-auto my-auto">
                     <div className="flex justify-between items-center mb-6">
                         <div>
                             <Dialog.Title className="text-xl font-extrabold text-gray-900 tracking-tight">

@@ -68,8 +68,8 @@ const PlanFormModal = ({ isOpen, onClose, onSuccess }) => {
             {/* Backdrop */}
             <div className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity" aria-hidden="true" />
 
-            <div className="fixed inset-0 flex items-center justify-center p-4 overflow-y-auto">
-                <Dialog.Panel className="mx-auto max-w-4xl w-full rounded-3xl bg-white dark:bg-[#0c0e17] border border-slate-200/80 dark:border-white/10 shadow-2xl transition-all max-h-[92vh] overflow-hidden flex flex-col md:flex-row p-0">
+            <div className="fixed inset-0 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+                <Dialog.Panel className="mx-auto max-w-4xl w-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0c0e17] border border-slate-200/80 dark:border-white/10 shadow-2xl transition-all max-h-[94dvh] sm:max-h-[92dvh] overflow-y-auto md:overflow-hidden flex flex-col md:flex-row p-0">
                     
                     {/* Left Visual Pedestal Sidebar */}
                     <CreativeFormSidebar
@@ -81,8 +81,8 @@ const PlanFormModal = ({ isOpen, onClose, onSuccess }) => {
                     />
 
                     {/* Right Form Content */}
-                    <div className="flex-1 flex flex-col min-w-0 max-h-[92vh] overflow-y-auto">
-                        <div className="flex justify-end px-6 pt-5 pb-1">
+                    <div className="flex-1 flex flex-col min-w-0 md:min-h-0 md:max-h-[92dvh] md:overflow-y-auto">
+                        <div className="flex justify-end px-4 sm:px-6 pt-3 sm:pt-5 pb-1">
                             <button
                                 onClick={onClose}
                                 className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 p-2 rounded-xl transition-all cursor-pointer"

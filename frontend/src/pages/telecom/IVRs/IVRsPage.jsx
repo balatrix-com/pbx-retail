@@ -71,7 +71,7 @@ function IVRsPage() {
     return (
         <div className="w-full pb-16 space-y-7 animate-in fade-in duration-300 max-w-7xl mx-auto">
             {/* Header Banner */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-8 text-white shadow-xl shadow-teal-900/15">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-5 sm:p-8 text-white shadow-xl shadow-teal-900/15">
                 <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 rounded-full bg-white/10 blur-2xl pointer-events-none" />
                 <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div className="space-y-1.5 max-w-2xl">
@@ -269,9 +269,9 @@ function IVRsPage() {
             )}
 
             {viewingIvr && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-gray-900/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-[#0e0f17] rounded-3xl shadow-2xl w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200 border border-gray-200/80 dark:border-white/10">
-                        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-white/5 bg-gray-50/80 dark:bg-white/[0.02]">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-gray-900/60 backdrop-blur-sm">
+                    <div className="bg-white dark:bg-[#0e0f17] rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-5xl h-[90dvh] sm:h-[85dvh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200 border border-gray-200/80 dark:border-white/10">
+                        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-100 dark:border-white/5 bg-gray-50/80 dark:bg-white/[0.02]">
                             <h2 className="text-lg font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
                                 <GitMerge className="w-5 h-5 text-primary-500" />
                                 {viewingIvr.name} Flowchart

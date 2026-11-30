@@ -76,7 +76,7 @@ const AdminDashboard = () => {
     return (
         <div className="w-full pb-16 space-y-7 animate-in fade-in duration-300 max-w-7xl mx-auto">
             {/* Header Banner */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-8 text-white shadow-xl shadow-teal-900/15">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-5 sm:p-8 text-white shadow-xl shadow-teal-900/15">
                 <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 rounded-full bg-white/10 blur-2xl pointer-events-none" />
                 <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div className="space-y-1.5 max-w-2xl">
@@ -168,7 +168,7 @@ const AdminDashboard = () => {
 
             {/* Recent Transactions Section */}
             <div className="rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-teal-200/70 dark:border-white/10 shadow-sm overflow-hidden backdrop-blur-sm">
-                <div className="p-5 sm:p-6 border-b border-teal-100 dark:border-white/5 flex items-center justify-between bg-teal-50/30 dark:bg-white/[0.02]">
+                <div className="p-4 sm:p-6 border-b border-teal-100 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-teal-50/30 dark:bg-white/[0.02]">
                     <div className="flex items-center gap-3">
                         <div className="h-10 w-10 rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 border border-teal-200/60 dark:border-teal-800/30 flex items-center justify-center shrink-0">
                             <CreditCard size={20} />
@@ -178,14 +178,14 @@ const AdminDashboard = () => {
                             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Real-time ledger events and billing mutations</p>
                         </div>
                     </div>
-                    <Link to="/wallet" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-teal-200 dark:border-teal-800/40 bg-teal-50/60 dark:bg-teal-950/40 text-xs font-bold text-teal-700 dark:text-teal-300 hover:bg-teal-600 hover:text-white dark:hover:bg-teal-600 dark:hover:text-white transition-all shadow-xs">
+                    <Link to="/wallet" className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-teal-200 dark:border-teal-800/40 bg-teal-50/60 dark:bg-teal-950/40 text-xs font-bold text-teal-700 dark:text-teal-300 hover:bg-teal-600 hover:text-white dark:hover:bg-teal-600 dark:hover:text-white transition-all shadow-xs self-start sm:self-auto">
                         View Wallet <ArrowRight size={13} />
                     </Link>
                 </div>
-                <div className="px-6">
+                <div className="px-4 sm:px-6">
                     <ul className="divide-y divide-teal-100/40 dark:divide-white/5">
                         {(transactions || wallet?.transactions || []).slice(0, 5).map((tx) => (
-                            <li key={tx.id} className="py-4 hover:bg-teal-50/30 dark:hover:bg-white/[0.02] -mx-6 px-6 transition-colors group cursor-default">
+                            <li key={tx.id} className="py-3.5 sm:py-4 hover:bg-teal-50/30 dark:hover:bg-white/[0.02] -mx-4 sm:-mx-6 px-4 sm:px-6 transition-colors group cursor-default">
                                 <div className="flex items-center space-x-4">
                                     <div className="flex-shrink-0">
                                         <div className={`h-10 w-10 rounded-2xl flex items-center justify-center ${
