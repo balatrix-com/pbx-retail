@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { telecomService } from '../../../services/telecom.service';
-import { ArrowLeft, Save } from 'lucide-react';
+import { ArrowLeft, Save, PhoneForwarded } from 'lucide-react';
+import CreativeFormSidebar from '../../../components/common/CreativeFormSidebar';
 
 function DIDForwardForm() {
     const navigate = useNavigate();
@@ -102,24 +103,25 @@ function DIDForwardForm() {
     }
 
     return (
-        <div className="max-w-2xl mx-auto pb-12 p-6">
+        <div className="max-w-4xl mx-auto pb-12 p-6">
             <button
                 onClick={() => navigate('/telecom/did-forwards')}
-                className="flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-gray-900 mb-6 transition-colors focus:outline-none"
+                className="flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white mb-5 transition-colors focus:outline-none cursor-pointer"
             >
-                <ArrowLeft size={20} />
+                <ArrowLeft size={18} />
                 Back to DID Forwards
             </button>
 
-            <div className="bg-white rounded-2xl shadow-sm ring-1 ring-gray-200 overflow-hidden">
-                <div className="px-6 py-5 border-b border-gray-100 bg-gray-50/50">
-                    <h1 className="text-2xl font-bold text-gray-900">
-                        {isEditMode ? 'Edit DID Forward' : 'Create DID Forward'}
-                    </h1>
-                    <p className="text-sm font-medium text-gray-500 mt-1">
-                        Configure an external number destination that can be used by DIDs.
-                    </p>
-                </div>
+            <div className="bg-white dark:bg-[#0c0e17] rounded-3xl shadow-xl border border-slate-200/80 dark:border-white/10 overflow-hidden flex flex-col lg:flex-row">
+                <CreativeFormSidebar
+                    icon={PhoneForwarded}
+                    title={isEditMode ? 'Edit DID Forward' : 'Create DID Forward'}
+                    subtitle="Configure an external number destination that can be used by DIDs."
+                    badge="Call Forwarding"
+                    className="lg:w-72"
+                />
+
+                <div className="flex-1 min-w-0">
 
                 <form onSubmit={handleSubmit} className="p-6 space-y-6">
                     {error && (
@@ -178,6 +180,7 @@ function DIDForwardForm() {
                         </button>
                     </div>
                 </form>
+                </div>
             </div>
         </div>
     );

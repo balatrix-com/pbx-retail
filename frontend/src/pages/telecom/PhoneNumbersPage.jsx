@@ -260,7 +260,6 @@ const PhoneNumbersPage = () => {
                     icon={Hash}
                     color="blue"
                     badgeText="POOL"
-                    trend="+12%"
                     trendUp={true}
                 />
 
@@ -271,7 +270,6 @@ const PhoneNumbersPage = () => {
                     icon={Layers}
                     color="purple"
                     badgeText="DID"
-                    trend="+8%"
                     trendUp={true}
                 />
 
@@ -282,7 +280,6 @@ const PhoneNumbersPage = () => {
                     icon={PhoneCall}
                     color="emerald"
                     badgeText="TFN"
-                    trend="+10%"
                     trendUp={true}
                 />
 

@@ -254,7 +254,6 @@ const OverviewTab = ({ tenant, subscription }) => (
                 subtitle="Provisioned member seats"
                 icon={Users}
                 color="teal"
-                trend="+8%"
                 trendUp={true}
             />
             <CreativeStatCard

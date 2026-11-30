@@ -4,6 +4,7 @@ import { X, CheckCircle2, Loader2, ShieldCheck, DollarSign, CreditCard, Users, P
 import { subscriptionService } from '../../services/subscription.service';
 import { useToast } from '../../context/ToastContext';
 import PlanValidityFields from './PlanValidityFields';
+import CreativeFormSidebar from '../common/CreativeFormSidebar';
 import { planDurationPayload } from '../../utils/planDuration';
 
 const PlanFormModal = ({ isOpen, onClose, onSuccess }) => {
@@ -68,33 +69,31 @@ const PlanFormModal = ({ isOpen, onClose, onSuccess }) => {
             <div className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity" aria-hidden="true" />
 
             <div className="fixed inset-0 flex items-center justify-center p-4 overflow-y-auto">
-                <Dialog.Panel className="mx-auto max-w-2xl w-full rounded-3xl bg-white dark:bg-[#0c0e17] border border-slate-200/80 dark:border-white/10 shadow-2xl transition-all max-h-[92vh] overflow-y-auto p-0">
+                <Dialog.Panel className="mx-auto max-w-4xl w-full rounded-3xl bg-white dark:bg-[#0c0e17] border border-slate-200/80 dark:border-white/10 shadow-2xl transition-all max-h-[92vh] overflow-hidden flex flex-col md:flex-row p-0">
                     
-                    {/* Header */}
-                    <div className="p-6 sm:p-7 border-b border-slate-100 dark:border-white/5 bg-gradient-to-r from-teal-500/10 via-emerald-500/5 to-transparent flex justify-between items-center">
-                        <div className="flex items-center gap-3.5">
-                            <div className="p-3 rounded-2xl bg-teal-500/15 border border-teal-500/20 text-teal-600 dark:text-teal-400">
-                                <ShieldCheck className="h-6 w-6 stroke-[2.2]" />
-                            </div>
-                            <div>
-                                <Dialog.Title className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                                    Create New Subscription Plan
-                                </Dialog.Title>
-                                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
-                                    Configure billing tier parameters and pooled telecom resource limits
-                                </p>
-                            </div>
-                        </div>
-                        <button
-                            onClick={onClose}
-                            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 p-2 rounded-xl transition-all cursor-pointer"
-                        >
-                            <X className="h-5 w-5" />
-                        </button>
-                    </div>
+                    {/* Left Visual Pedestal Sidebar */}
+                    <CreativeFormSidebar
+                        icon={ShieldCheck}
+                        title="Create New Subscription Plan"
+                        subtitle="Configure billing tier parameters and pooled telecom resource limits."
+                        badge="Plan Catalog"
+                        className="md:w-72"
+                    />
 
-                    {/* Form Details */}
-                    <form onSubmit={handleSubmit} className="p-6 sm:p-7 space-y-6">
+                    {/* Right Form Content */}
+                    <div className="flex-1 flex flex-col min-w-0 max-h-[92vh] overflow-y-auto">
+                        <div className="flex justify-end px-6 pt-5 pb-1">
+                            <button
+                                onClick={onClose}
+                                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 p-2 rounded-xl transition-all cursor-pointer"
+                                title="Close"
+                            >
+                                <X className="h-5 w-5" />
+                            </button>
+                        </div>
+
+                        {/* Form Details */}
+                        <form onSubmit={handleSubmit} className="px-6 sm:px-7 pb-6 sm:pb-7 pt-2 space-y-5">
                         {/* Section 1: Classification & Period */}
                         <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/70 dark:border-white/5 space-y-4">
                             <div className="flex items-center gap-2">
@@ -287,7 +286,7 @@ const PlanFormModal = ({ isOpen, onClose, onSuccess }) => {
                         </div>
 
                     </form>
-
+                    </div>
                 </Dialog.Panel>
             </div>
         </Dialog>

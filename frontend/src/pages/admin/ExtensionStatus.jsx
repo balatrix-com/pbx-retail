@@ -75,7 +75,6 @@ const ExtensionStatus = () => {
                     subtitle="Active endpoints across platform"
                     icon={Phone}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -84,7 +83,6 @@ const ExtensionStatus = () => {
                     subtitle="Matches currently listed below"
                     icon={Search}
                     color="purple"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard

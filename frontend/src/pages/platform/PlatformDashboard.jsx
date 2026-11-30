@@ -225,7 +225,7 @@ const PlatformDashboard = () => {
                 <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
                     <Link
                         to="/analytics"
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm bg-purple-600/90 hover:bg-purple-600 text-white dark:bg-[#a855f7]/90 dark:hover:bg-[#a855f7] transition-all active:scale-95 w-full sm:w-auto"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-md shadow-primary-500/20 bg-gradient-to-r from-primary-600 to-emerald-500 hover:from-primary-500 hover:to-emerald-400 text-white transition-all active:scale-95 w-full sm:w-auto"
                     >
                         <BarChart3 className="h-4 w-4" />
                         Global analytics
@@ -274,8 +274,6 @@ const PlatformDashboard = () => {
                         subtitle="Active tenant accounts"
                         icon={Building2}
                         color="blue"
-                        trend="+12%"
-                        trendUp={true}
                     />
                     <CreativeStatCard
                         title="Users"
@@ -283,8 +281,6 @@ const PlatformDashboard = () => {
                         subtitle="Provisioned members"
                         icon={Users}
                         color="purple"
-                        trend="+8%"
-                        trendUp={true}
                     />
                     <CreativeStatCard
                         title="Float Balance"
@@ -292,8 +288,6 @@ const PlatformDashboard = () => {
                         subtitle="System wallet reserve"
                         icon={Wallet}
                         color="emerald"
-                        trend="+10%"
-                        trendUp={true}
                     />
                     <CreativeStatCard
                         title="Active Telecom"
@@ -301,7 +295,7 @@ const PlatformDashboard = () => {
                         subtitle="Enabled telephony tenants"
                         icon={CheckCircle}
                         color="teal"
-                        trend="+15%"
+                        trend={stats.totalTenants ? `${Math.round((stats.telecom.activeTenants / stats.totalTenants) * 100)}%` : null}
                         trendUp={true}
                     />
                 </div>
@@ -322,8 +316,6 @@ const PlatformDashboard = () => {
                         subtitle="Direct Inward Dialing"
                         icon={Phone}
                         color="blue"
-                        trend="+12%"
-                        trendUp={true}
                     />
                     <CreativeStatCard
                         title="Toll-free (TFN)"
@@ -331,8 +323,6 @@ const PlatformDashboard = () => {
                         subtitle="Toll-Free Numbers"
                         icon={PhoneCall}
                         color="purple"
-                        trend="+8%"
-                        trendUp={true}
                     />
                     <CreativeStatCard
                         title="IVR menus"
@@ -340,8 +330,6 @@ const PlatformDashboard = () => {
                         subtitle={(stats.telecom.totalIVRs || 0) === 0 ? 'No menus configured' : `${stats.telecom.totalIVRs} configured`}
                         icon={PhoneCall}
                         color="teal"
-                        trend="+5%"
-                        trendUp={true}
                     />
                     <CreativeStatCard
                         title="Ring groups"
@@ -349,8 +337,6 @@ const PlatformDashboard = () => {
                         subtitle={(stats.telecom.totalRingGroups || 0) === 0 ? 'No groups configured' : `${stats.telecom.totalRingGroups} configured`}
                         icon={Users}
                         color="emerald"
-                        trend="+10%"
-                        trendUp={true}
                     />
                     <CreativeStatCard
                         title="Extensions"
@@ -358,7 +344,7 @@ const PlatformDashboard = () => {
                         subtitle={`${stats.telecom.availableExtensions || 0} free`}
                         icon={Headphones}
                         color="cyan"
-                        trend="+15%"
+                        trend={stats.telecom.totalExtensions ? `${Math.round((((stats.telecom.totalExtensions || 0) - (stats.telecom.availableExtensions || 0)) / stats.telecom.totalExtensions) * 100)}% used` : null}
                         trendUp={true}
                     />
                 </div>

@@ -93,7 +93,6 @@ const RevenuePage = () => {
                     subtitle="Gross processed checkout value"
                     icon={DollarSign}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -102,7 +101,6 @@ const RevenuePage = () => {
                     subtitle="Completed client payments"
                     icon={CreditCard}
                     color="purple"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -111,7 +109,6 @@ const RevenuePage = () => {
                     subtitle="Mean value per transaction"
                     icon={TrendingUp}
                     color="emerald"
-                    trend="+10%"
                     trendUp={true}
                 />
             </div>

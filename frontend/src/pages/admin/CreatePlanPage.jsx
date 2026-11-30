@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { subscriptionService } from '../../services/subscription.service';
 import { useToast } from '../../context/ToastContext';
 import PlanValidityFields from '../../components/subscription/PlanValidityFields';
+import CreativeFormSidebar from '../../components/common/CreativeFormSidebar';
 import { planDurationPayload } from '../../utils/planDuration';
 import {
     Plus,
@@ -71,33 +72,29 @@ const CreatePlanPage = () => {
     };
 
     return (
-        <div className="w-full pb-12 space-y-6">
-            {/* Header */}
-            <div className="flex items-center gap-4">
+        <div className="w-full pb-12 max-w-6xl mx-auto">
+            <div className="mb-4">
                 <button
                     onClick={() => navigate('/subscriptions')}
-                    className="h-11 w-11 rounded-2xl bg-white dark:bg-[#12131a] border border-gray-200/80 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 flex items-center justify-center transition-all shadow-xs active:scale-95 cursor-pointer"
-                    title="Back to Subscriptions"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-[#12131a] border border-gray-200/80 dark:border-white/10 text-xs font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-all shadow-xs active:scale-95 cursor-pointer"
                 >
-                    <ArrowLeft size={18} />
+                    <ArrowLeft size={15} />
+                    <span>Back to Subscriptions</span>
                 </button>
-                <div className="flex items-center gap-3">
-                    <div className="h-12 w-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/40 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 shadow-xs">
-                        <Plus className="h-6 w-6" />
-                    </div>
-                    <div>
-                        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-                            Create New Subscription Plan
-                        </h1>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">
-                            Configure pricing tiers, included quota limits, and renewal duration for customer catalogs.
-                        </p>
-                    </div>
-                </div>
             </div>
 
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="rounded-3xl bg-white dark:bg-[#0c0e17] border border-slate-200/80 dark:border-white/10 shadow-xl overflow-hidden flex flex-col lg:flex-row">
+                <CreativeFormSidebar
+                    icon={ShieldCheck}
+                    title="Create New Subscription Plan"
+                    subtitle="Configure pricing tiers, included quota limits, and renewal duration for customer catalogs."
+                    badge="Plan Catalog"
+                    className="lg:w-80"
+                />
+
+                <div className="flex-1 p-6 sm:p-8">
+                    {/* Form */}
+                    <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Section 1: Basic Plan Information */}
                 <div className="platform-panel-dark rounded-2xl p-6 border border-gray-200/80 dark:border-white/10 shadow-xs space-y-5">
                     <div className="flex items-center gap-2 pb-3 border-b border-gray-100 dark:border-white/5">
@@ -296,6 +293,8 @@ const CreatePlanPage = () => {
                     </button>
                 </div>
             </form>
+                </div>
+            </div>
         </div>
     );
 };

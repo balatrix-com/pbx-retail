@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
+import CreativeFormSidebar from '../../components/common/CreativeFormSidebar';
 import {
     CreditCard,
     Plus,
@@ -230,7 +231,6 @@ const RateCardsPage = () => {
                     subtitle="Active telecom billing profiles"
                     icon={CreditCard}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -239,7 +239,6 @@ const RateCardsPage = () => {
                     subtitle="Tenants bound to standard tariffs"
                     icon={Users}
                     color="purple"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -248,7 +247,6 @@ const RateCardsPage = () => {
                     subtitle="Retention & per-min recording tiers"
                     icon={PhoneIncoming}
                     color="teal"
-                    trend="+5%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -257,7 +255,6 @@ const RateCardsPage = () => {
                     subtitle="Subscribed retention mappings"
                     icon={Globe}
                     color="emerald"
-                    trend="+10%"
                     trendUp={true}
                 />
             </div>
@@ -772,24 +769,24 @@ const AddEditRateCardModal = ({ card, onClose, onSave, loading }) => {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div className="fixed inset-0 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm transition-opacity animate-in fade-in" onClick={onClose}></div>
-            <div className="relative bg-white dark:bg-[#0c0e17] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-                {/* Header */}
-                <header className="px-7 py-6 border-b border-slate-100 dark:border-white/5 flex items-center justify-between bg-gradient-to-r from-teal-500/10 via-emerald-500/5 to-transparent">
-                    <div className="flex items-center gap-3.5">
-                        <div className="bg-teal-500/15 border border-teal-500/20 p-2.5 rounded-2xl text-teal-600 dark:text-teal-400">
-                            <CreditCard className="h-6 w-6 stroke-[2.2]" />
-                        </div>
-                        <div>
-                            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">{card ? 'Edit' : 'New'} Rate Card</h3>
-                            <p className="text-[11px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-widest mt-0.5 font-mono">Configuration Panel</p>
-                        </div>
-                    </div>
-                    <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-white/10 rounded-xl transition-colors cursor-pointer text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                        <X size={20} />
-                    </button>
-                </header>
+            <div className="relative bg-white dark:bg-[#0c0e17] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col md:flex-row max-h-[92vh] animate-in zoom-in-95 duration-200">
+                {/* Left Visual Pedestal Sidebar */}
+                <CreativeFormSidebar
+                    icon={CreditCard}
+                    title={`${card ? 'Edit' : 'New'} Rate Card`}
+                    subtitle="Configure inbound and outbound call tariff rates and billing increments."
+                    badge="Tariff Panel"
+                    className="md:w-72"
+                />
 
-                <form onSubmit={handleSubmit} className="p-7 space-y-6 overflow-y-auto max-h-[75vh]">
+                <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+                    <div className="flex justify-end px-6 pt-5 pb-1">
+                        <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-white/10 rounded-xl transition-colors cursor-pointer text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="Close">
+                            <X size={20} />
+                        </button>
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="px-7 pb-7 pt-2 space-y-6">
                     {/* Basic Info Container */}
                     <div className="p-5 rounded-2xl bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/70 dark:border-white/5 space-y-4">
                         <div className="flex items-center gap-2">
@@ -936,6 +933,7 @@ const AddEditRateCardModal = ({ card, onClose, onSave, loading }) => {
                         </button>
                     </div>
                 </form>
+                </div>
             </div>
         </div>
     );
@@ -962,24 +960,24 @@ const AddEditRecRateCardModal = ({ card, onClose, onSave, loading }) => {
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div className="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity animate-in fade-in" onClick={onClose}></div>
-            <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-                <header className="px-8 py-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
-                    <div className="flex items-center gap-3">
-                        <div className="bg-primary-100 p-2.5 rounded-2xl">
-                            <CreditCard className="text-primary-600 h-6 w-6" />
-                        </div>
-                        <div>
-                            <h3 className="text-2xl font-black text-gray-900 tracking-tight">{card ? 'Edit' : 'New'} Recording Rate Card</h3>
-                            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mt-0.5">Configuration Panel</p>
-                        </div>
-                    </div>
-                    <button onClick={onClose} className="p-2 hover:bg-gray-200 rounded-xl transition-colors">
-                        <X size={24} className="text-gray-400" />
-                    </button>
-                </header>
+            <div className="fixed inset-0 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm transition-opacity animate-in fade-in" onClick={onClose}></div>
+            <div className="relative bg-white dark:bg-[#0c0e17] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col md:flex-row max-h-[92vh] animate-in zoom-in-95 duration-200">
+                <CreativeFormSidebar
+                    icon={CreditCard}
+                    title={`${card ? 'Edit' : 'New'} Recording Rate Card`}
+                    subtitle="Configure recording storage rates and retention policies."
+                    badge="Recording Tariff"
+                    className="md:w-72"
+                />
 
-                <form onSubmit={handleSubmit} className="p-8 space-y-8 overflow-y-auto max-h-[70vh]">
+                <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+                    <div className="flex justify-end px-6 pt-5 pb-1">
+                        <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-white/10 rounded-xl transition-colors cursor-pointer text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="Close">
+                            <X size={20} />
+                        </button>
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="px-7 pb-7 pt-2 space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {!card && (
                             <div className="space-y-1.5">
@@ -1062,6 +1060,7 @@ const AddEditRecRateCardModal = ({ card, onClose, onSave, loading }) => {
                         </button>
                     </div>
                 </form>
+                </div>
             </div>
         </div>
     );

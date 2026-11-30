@@ -249,7 +249,6 @@ const CarriersGatewaysPage = () => {
                     icon={Server}
                     color="blue"
                     badgeText="Active"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -259,7 +258,6 @@ const CarriersGatewaysPage = () => {
                     icon={Shield}
                     color="emerald"
                     badgeText="SIP Nodes"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -269,7 +267,6 @@ const CarriersGatewaysPage = () => {
                     icon={Shield}
                     color="purple"
                     badgeText="ACL"
-                    trend="+5%"
                     trendUp={true}
                 />
             </div>

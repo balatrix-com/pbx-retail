@@ -86,7 +86,6 @@ export default function SipTracesPage({ tenantMode = false }) {
                     icon={Activity}
                     color="blue"
                     badgeText={`Page ${page}`}
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -96,7 +95,6 @@ export default function SipTracesPage({ tenantMode = false }) {
                     icon={Calendar}
                     color="teal"
                     badgeText={tenantMode ? 'Sliding Window' : 'Time Filter'}
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard

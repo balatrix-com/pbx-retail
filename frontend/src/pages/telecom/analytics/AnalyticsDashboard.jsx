@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import { analyticsService } from '../../../services/analytics.service';
+import CreativeStatCard from '../../../components/common/CreativeStatCard';
 
 const formatDuration = (seconds) => {
     if (!seconds) return '0s';
@@ -88,61 +89,61 @@ const AnalyticsDashboard = () => {
     processedHourly.sort((a, b) => a.hour - b.hour);
 
     return (
-        <div className="w-full pb-12 space-y-6">
-            {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div className="flex items-center gap-3">
-                    <div className="h-12 w-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/40 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 shadow-xs">
-                        <BarChart3 className="h-6 w-6" />
-                    </div>
-                    <div>
-                        <div className="flex items-center gap-2.5">
-                            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-                                Analytics
-                            </h1>
+        <div className="w-full pb-16 space-y-7 max-w-7xl mx-auto animate-in fade-in duration-300">
+            {/* Hero Header Banner */}
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-8 text-white shadow-xl shadow-teal-900/15">
+                <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+                <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div className="space-y-1.5 max-w-2xl">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold tracking-wide border border-white/20">
+                            <BarChart3 size={14} className="text-teal-200" />
+                            <span>Real-Time Call Telemetry</span>
                             {customerId && (
-                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/40">
+                                <span className="ml-1 px-2 py-0.5 rounded-full bg-white/20 font-mono text-[10px] font-extrabold">
                                     {customerId}
                                 </span>
                             )}
                         </div>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display">
+                            Analytics
+                        </h1>
+                        <p className="text-teal-100 text-xs sm:text-sm font-medium">
                             Real-time operational pulse, traffic patterns, and call performance.
                         </p>
                     </div>
-                </div>
 
-                <div className="flex flex-wrap items-center gap-2.5">
-                    {/* Date Range Selector */}
-                    <div className="bg-white dark:bg-[#0c0d12] p-1 rounded-xl border border-gray-200/80 dark:border-white/10 shadow-xs flex items-center gap-1">
-                        {[
-                            { id: 'today', label: 'Today' },
-                            { id: 'last_7_days', label: '7 Days' },
-                            { id: 'last_30_days', label: '30 Days' }
-                        ].map((r) => (
-                            <button
-                                key={r.id}
-                                onClick={() => setRange(r.id)}
-                                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${range === r.id
-                                    ? 'bg-slate-900 text-white dark:bg-white dark:text-black shadow-xs'
-                                    : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
-                                    }`}
-                            >
-                                {r.label}
-                            </button>
-                        ))}
+                    <div className="flex flex-wrap items-center gap-3">
+                        {/* Date Range Selector */}
+                        <div className="bg-white/15 backdrop-blur-md p-1 rounded-2xl border border-white/20 flex items-center gap-1">
+                            {[
+                                { id: 'today', label: 'Today' },
+                                { id: 'last_7_days', label: '7 Days' },
+                                { id: 'last_30_days', label: '30 Days' }
+                            ].map((r) => (
+                                <button
+                                    key={r.id}
+                                    onClick={() => setRange(r.id)}
+                                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${range === r.id
+                                        ? 'bg-white text-teal-800 shadow-sm'
+                                        : 'text-white/85 hover:text-white hover:bg-white/10'
+                                        }`}
+                                >
+                                    {r.label}
+                                </button>
+                            ))}
+                        </div>
+
+                        {/* Refresh Button */}
+                        <button
+                            onClick={() => fetchData(true)}
+                            disabled={refreshing}
+                            className="inline-flex items-center gap-2 rounded-2xl bg-white hover:bg-teal-50 px-5 py-3 text-xs font-bold text-teal-800 shadow-lg shadow-black/10 transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+                            title="Refresh"
+                        >
+                            <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin text-teal-600' : 'text-teal-700'}`} />
+                            <span>Refresh</span>
+                        </button>
                     </div>
-
-                    {/* Refresh Button */}
-                    <button
-                        onClick={() => fetchData(true)}
-                        disabled={refreshing}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-white dark:bg-[#0c0d12] text-gray-700 dark:text-slate-200 border border-gray-200/80 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all shadow-xs active:scale-95"
-                        title="Refresh"
-                    >
-                        <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
-                        <span className="hidden sm:inline">Refresh</span>
-                    </button>
                 </div>
             </div>
 
@@ -186,37 +187,37 @@ const AnalyticsDashboard = () => {
             ) : (
                 <>
                     {/* KPI Section */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <KPICard
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <CreativeStatCard
                             title="Gross Volume"
                             value={formatNumber(data?.kpi_cards?.total_calls)}
                             icon={Phone}
-                            trend="+12.5%"
-                            isUp={true}
+                            color="teal"
                             subtitle="Total call requests processed"
                         />
-                        <KPICard
+                        <CreativeStatCard
                             title="Conversion"
                             value={formatNumber(data?.kpi_cards?.answered_calls)}
                             icon={CheckCircle2}
-                            trend="89.2%"
-                            isUp={true}
+                            color="emerald"
+                            trend={data?.kpi_cards?.total_calls ? `${((data.kpi_cards.answered_calls / data.kpi_cards.total_calls) * 100).toFixed(1)}%` : null}
+                            trendUp={true}
                             subtitle="Answer rate performance"
                         />
-                        <KPICard
+                        <CreativeStatCard
                             title="Drop-off"
                             value={formatNumber(data?.kpi_cards?.missed_calls)}
                             icon={PhoneOff}
-                            trend="10.8%"
-                            isUp={false}
+                            color="rose"
+                            trend={data?.kpi_cards?.total_calls ? `${((data.kpi_cards.missed_calls / data.kpi_cards.total_calls) * 100).toFixed(1)}%` : null}
+                            trendUp={false}
                             subtitle="Missed/Rejected volume"
                         />
-                        <KPICard
+                        <CreativeStatCard
                             title="Talk Time"
                             value={formatDuration(data?.kpi_cards?.avg_duration_sec)}
                             icon={Clock}
-                            trend="-2.4s"
-                            isUp={false}
+                            color="blue"
                             subtitle="Average session duration"
                         />
                     </div>

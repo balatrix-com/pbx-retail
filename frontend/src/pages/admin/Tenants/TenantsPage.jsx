@@ -229,7 +229,6 @@ const TenantsPage = () => {
                     subtitle="Managed tenant accounts"
                     icon={Building2}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -238,7 +237,6 @@ const TenantsPage = () => {
                     subtitle="Tenant admins & operators"
                     icon={Users}
                     color="purple"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -247,7 +245,6 @@ const TenantsPage = () => {
                     subtitle="Combined tenant float reserves"
                     icon={Wallet}
                     color="emerald"
-                    trend="+10%"
                     trendUp={true}
                 />
             </div>

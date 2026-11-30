@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Building2, User, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import api from '../../../services/api';
+import CreativeFormSidebar from '../../../components/common/CreativeFormSidebar';
 
 const TenantForm = ({ onClose, onSuccess }) => {
     const [formData, setFormData] = useState({
@@ -40,16 +41,24 @@ const TenantForm = ({ onClose, onSuccess }) => {
     };
 
     return (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-200">
-                <div className="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
-                    <h3 className="font-semibold text-gray-900">Create New Tenant</h3>
-                    <button onClick={onClose} className="text-gray-400 hover:text-gray-600 focus:outline-none">
-                        <X size={20} />
-                    </button>
-                </div>
+        <div className="fixed inset-0 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+            <div className="bg-white dark:bg-[#0c0e17] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col md:flex-row max-h-[92vh] animate-in fade-in zoom-in-95 duration-200">
+                <CreativeFormSidebar
+                    icon={Building2}
+                    title="Create New Tenant"
+                    subtitle="Provision a new tenant organization and primary administrator account."
+                    badge="Tenant Onboarding"
+                    className="md:w-64"
+                />
 
-                <form onSubmit={handleSubmit} className="p-6 space-y-4">
+                <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+                    <div className="flex justify-end px-6 pt-5 pb-1">
+                        <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 rounded-xl transition-all cursor-pointer" title="Close">
+                            <X size={20} />
+                        </button>
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="px-6 pb-6 pt-2 space-y-4">
                     {error && (
                         <div className="bg-red-50 text-red-600 text-sm p-3 rounded-lg border border-red-100 animate-in slide-in-from-top-1">
                             {error}
@@ -176,6 +185,7 @@ const TenantForm = ({ onClose, onSuccess }) => {
                         </button>
                     </div>
                 </form>
+                </div>
             </div>
         </div>
     );

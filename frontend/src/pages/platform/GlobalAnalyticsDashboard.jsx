@@ -209,15 +209,13 @@ const GlobalAnalyticsDashboard = () => {
                             title="Platform Traffic"
                             value={formatNumber(data?.kpi_cards?.total_calls)}
                             icon={Phone}
-                            trend="+14.2%"
-                            isUp={true}
                             subtitle="Global call requests"
                         />
                         <KPICard
                             title="Success Rate"
                             value={formatNumber(data?.kpi_cards?.answered_calls)}
                             icon={CheckCircle2}
-                            trend="91.5%"
+                            trend={data?.kpi_cards?.total_calls ? `${((data.kpi_cards.answered_calls / data.kpi_cards.total_calls) * 100).toFixed(1)}%` : null}
                             isUp={true}
                             subtitle="Overall answered calls"
                         />
@@ -225,7 +223,7 @@ const GlobalAnalyticsDashboard = () => {
                             title="System Drops"
                             value={formatNumber(data?.kpi_cards?.missed_calls)}
                             icon={PhoneOff}
-                            trend="8.5%"
+                            trend={data?.kpi_cards?.total_calls ? `${((data.kpi_cards.missed_calls / data.kpi_cards.total_calls) * 100).toFixed(1)}%` : null}
                             isUp={false}
                             subtitle="Global missed volume"
                         />
@@ -233,8 +231,6 @@ const GlobalAnalyticsDashboard = () => {
                             title="Global Talk Time"
                             value={formatDuration(data?.kpi_cards?.avg_duration_sec)}
                             icon={Clock}
-                            trend="+5.1s"
-                            isUp={true}
                             subtitle="Average session across tenants"
                         />
                     </div>

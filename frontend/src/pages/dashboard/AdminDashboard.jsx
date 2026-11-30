@@ -112,7 +112,6 @@ const AdminDashboard = () => {
                     icon={ShieldCheck}
                     color="blue"
                     badgeText={intelligence.health.status}
-                    trend="+99.9%"
                     trendUp={true}
                 />
 
@@ -122,7 +121,6 @@ const AdminDashboard = () => {
                     subtitle={`Burn: ~$${intelligence.financial.burnRate.toFixed(2)}/day`}
                     icon={Wallet}
                     color="emerald"
-                    trend="+10%"
                     trendUp={true}
                     actionButton={
                         <button

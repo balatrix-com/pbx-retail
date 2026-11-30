@@ -156,7 +156,6 @@ export default function SubscriptionsPage() {
           subtitle={`Status: ${active.find(s => s.subscription_type === 'base')?.status || 'Inactive'}`}
           icon={Layers}
           color="blue"
-          trend="+12%"
           trendUp={true}
         />
         <CreativeStatCard
@@ -165,7 +164,6 @@ export default function SubscriptionsPage() {
           subtitle="Phone numbers actively assigned"
           icon={Phone}
           color="purple"
-          trend="+8%"
           trendUp={true}
         />
         <CreativeStatCard
@@ -174,7 +172,6 @@ export default function SubscriptionsPage() {
           subtitle={wallet ? `Tenant float: $${Number(wallet.balance || 0).toFixed(2)}` : 'Live surveillance quota'}
           icon={Radio}
           color="emerald"
-          trend="+10%"
           trendUp={true}
         />
       </div>

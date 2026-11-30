@@ -131,7 +131,6 @@ function DIDForwardsPage() {
                     subtitle="Configured destinations"
                     icon={PhoneForwarded}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard

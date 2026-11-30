@@ -156,7 +156,6 @@ const AudioLibrary = () => {
                     subtitle="Uploaded recordings"
                     icon={FileAudio}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -165,7 +164,6 @@ const AudioLibrary = () => {
                     subtitle="Cloud storage used"
                     icon={HardDrive}
                     color="purple"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard

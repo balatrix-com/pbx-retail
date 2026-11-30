@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Dialog } from '@headlessui/react';
 import { X, Package, Loader2, DollarSign, Layers, Hash, Sparkles } from 'lucide-react';
 import { addonsService } from '../../services/addons.service';
+import CreativeFormSidebar from '../common/CreativeFormSidebar';
 import { useToast } from '../../context/ToastContext';
 
 const AddonFormModal = ({ isOpen, onClose, onSuccess }) => {
@@ -141,36 +142,32 @@ const AddonFormModal = ({ isOpen, onClose, onSuccess }) => {
             {/* Backdrop */}
             <div className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity" aria-hidden="true" />
 
-            <div className="fixed inset-0 flex items-center justify-center p-4">
-                <Dialog.Panel className="mx-auto max-w-lg w-full rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-2xl ring-1 ring-gray-900/10 dark:ring-slate-800 transition-all">
+            <div className="fixed inset-0 flex items-center justify-center p-4 overflow-y-auto">
+                <Dialog.Panel className="mx-auto max-w-3xl w-full rounded-3xl bg-white dark:bg-[#0c0e17] border border-slate-200/80 dark:border-white/10 shadow-2xl transition-all max-h-[92vh] overflow-hidden flex flex-col md:flex-row p-0">
                     
-                    {/* Header */}
-                    <div className="flex justify-between items-center pb-4 border-b border-gray-100 dark:border-slate-800">
-                        <div className="flex items-center gap-3">
-                            <div className="p-2.5 rounded-xl bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400 ring-1 ring-primary-200 dark:ring-primary-900/40">
-                                <Package className="h-5 w-5 stroke-[2.2]" />
-                            </div>
-                            <div>
-                                <Dialog.Title className="text-lg font-extrabold text-gray-900 dark:text-white tracking-tight">
-                                    Add Catalog Add-on
-                                </Dialog.Title>
-                                <p className="text-xs font-medium text-gray-500 dark:text-slate-400">
-                                    Create a new purchasable resource bundle for tenants
-                                </p>
-                            </div>
-                        </div>
-                        <button
-                            type="button"
-                            disabled={submitting}
-                            onClick={handleClose}
-                            className="text-gray-400 hover:text-gray-600 dark:hover:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 p-1.5 rounded-lg transition-colors"
-                        >
-                            <X className="h-5 w-5" />
-                        </button>
-                    </div>
+                    {/* Left Visual Pedestal Sidebar */}
+                    <CreativeFormSidebar
+                        icon={Package}
+                        title="Add Catalog Add-on"
+                        subtitle="Create a new purchasable resource bundle for tenant subscriptions."
+                        badge="Add-on Catalog"
+                        className="md:w-64"
+                    />
 
-                    {/* Form */}
-                    <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+                    <div className="flex-1 flex flex-col min-w-0 overflow-y-auto p-6">
+                        <div className="flex justify-end pb-1">
+                            <button
+                                type="button"
+                                disabled={submitting}
+                                onClick={handleClose}
+                                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 p-2 rounded-xl transition-colors cursor-pointer"
+                            >
+                                <X className="h-5 w-5" />
+                            </button>
+                        </div>
+
+                        {/* Form */}
+                        <form onSubmit={handleSubmit} className="mt-2 space-y-4">
                         
                         {/* Name */}
                         <div>
@@ -331,7 +328,7 @@ const AddonFormModal = ({ isOpen, onClose, onSuccess }) => {
                             </button>
                         </div>
                     </form>
-
+                    </div>
                 </Dialog.Panel>
             </div>
         </Dialog>

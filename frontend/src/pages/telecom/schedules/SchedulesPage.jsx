@@ -130,7 +130,6 @@ const SchedulesPage = () => {
                     subtitle="Active rules"
                     icon={CalendarClock}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -139,7 +138,6 @@ const SchedulesPage = () => {
                     subtitle="Round-the-clock"
                     icon={Sun}
                     color="emerald"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -148,7 +146,6 @@ const SchedulesPage = () => {
                     subtitle="Business hours"
                     icon={Clock}
                     color="teal"
-                    trend="+5%"
                     trendUp={true}
                 />
                 <CreativeStatCard

@@ -28,6 +28,7 @@ import {
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import CreativeStatCard from '../common/CreativeStatCard';
 import { subscriptionService } from '../../services/subscription.service';
 
 const formatDate = (val) => {
@@ -443,46 +444,35 @@ const TenantSubscriptionsView = ({ onBrowseCatalog, onBrowsePlans }) => {
             {isAllTenants ? (
                 <div className="space-y-6">
                     {/* KPI Stat Cards */}
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-gray-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
-                            <div className="h-11 w-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                                <Building2 className="h-5 w-5" />
-                            </div>
-                            <div>
-                                <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 dark:text-slate-500">Total Tenants</span>
-                                <div className="text-xl font-black text-gray-900 dark:text-white mt-0.5">{stats.totalTenants}</div>
-                            </div>
-                        </div>
-
-                        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-gray-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
-                            <div className="h-11 w-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                                <CheckCircle2 className="h-5 w-5" />
-                            </div>
-                            <div>
-                                <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 dark:text-slate-500">Active Subscriptions</span>
-                                <div className="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5">{stats.activeSubscriptions}</div>
-                            </div>
-                        </div>
-
-                        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-gray-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
-                            <div className="h-11 w-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                                <AlertCircle className="h-5 w-5" />
-                            </div>
-                            <div>
-                                <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 dark:text-slate-500">No Active Plan</span>
-                                <div className="text-xl font-black text-amber-600 dark:text-amber-400 mt-0.5">{stats.noActivePlan}</div>
-                            </div>
-                        </div>
-
-                        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-gray-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
-                            <div className="h-11 w-11 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
-                                <Layers className="h-5 w-5" />
-                            </div>
-                            <div>
-                                <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 dark:text-slate-500">Deactivated Orgs</span>
-                                <div className="text-xl font-black text-rose-600 dark:text-rose-400 mt-0.5">{stats.deactivatedOrgs}</div>
-                            </div>
-                        </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <CreativeStatCard
+                            title="Total Tenants"
+                            value={stats.totalTenants}
+                            subtitle="Registered organizations"
+                            icon={Building2}
+                            color="blue"
+                        />
+                        <CreativeStatCard
+                            title="Active Subscriptions"
+                            value={stats.activeSubscriptions}
+                            subtitle="Currently billed plans"
+                            icon={CheckCircle2}
+                            color="emerald"
+                        />
+                        <CreativeStatCard
+                            title="No Active Plan"
+                            value={stats.noActivePlan}
+                            subtitle="Awaiting activation"
+                            icon={AlertCircle}
+                            color="amber"
+                        />
+                        <CreativeStatCard
+                            title="Deactivated Orgs"
+                            value={stats.deactivatedOrgs}
+                            subtitle="Archived accounts"
+                            icon={Layers}
+                            color="rose"
+                        />
                     </div>
 
                     {/* Search & Filters */}

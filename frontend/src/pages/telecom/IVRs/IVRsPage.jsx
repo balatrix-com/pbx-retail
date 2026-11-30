@@ -115,7 +115,6 @@ function IVRsPage() {
                     subtitle="Active trees"
                     icon={GitMerge}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -124,7 +123,6 @@ function IVRsPage() {
                     subtitle="Custom audio prompt"
                     icon={Volume2}
                     color="purple"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -133,7 +131,6 @@ function IVRsPage() {
                     subtitle="Response interval"
                     icon={Clock}
                     color="teal"
-                    trend="+5%"
                     trendUp={true}
                 />
                 <CreativeStatCard

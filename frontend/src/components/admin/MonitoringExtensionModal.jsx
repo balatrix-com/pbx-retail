@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Lock } from 'lucide-react';
+import { Lock, Activity, X } from 'lucide-react';
 import api from '../../services/api';
+import CreativeFormSidebar from '../common/CreativeFormSidebar';
 
 const MonitoringExtensionModal = ({
     onClose,
@@ -86,24 +87,36 @@ const MonitoringExtensionModal = ({
     };
 
     return (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[70]">
-            <div className="bg-white p-6 rounded-lg shadow-xl w-96">
-                <div className="flex justify-between items-center mb-4">
-                    <h3 className="text-lg font-bold text-gray-900">{isEditing ? 'Edit Monitoring Settings' : 'Enable Monitoring'}</h3>
-                    <button onClick={onClose} className="text-gray-400 hover:text-gray-600">×</button>
-                </div>
+        <div className="fixed inset-0 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center z-[70] p-4">
+            <div className="bg-white dark:bg-[#0c0e17] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col md:flex-row max-h-[92vh] animate-in fade-in zoom-in-95 duration-200">
+                <CreativeFormSidebar
+                    icon={Activity}
+                    title={isEditing ? 'Edit Monitoring Settings' : 'Enable Monitoring'}
+                    subtitle="Assign a SIP extension and password for checking calls. The user will use these credentials in their softphone."
+                    badge="Call Monitoring"
+                    className="md:w-72"
+                />
 
-                <p className="text-sm text-gray-600 mb-4">
-                    Assign a SIP extension and password for checking calls. The user will use these credentials in their softphone.
-                </p>
-
-                {error && (
-                    <div role="alert" className="mb-4 bg-red-50 text-red-600 p-2 rounded text-sm border border-red-200">
-                        {error}
+                <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+                    <div className="flex justify-end px-6 pt-5 pb-1">
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 rounded-xl transition-all cursor-pointer"
+                            title="Close"
+                        >
+                            <X size={20} />
+                        </button>
                     </div>
-                )}
 
-                <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="px-6 pb-6 pt-2">
+                        {error && (
+                            <div role="alert" className="mb-4 bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 p-3 rounded-xl text-xs font-semibold border border-rose-200 dark:border-rose-900/40">
+                                {error}
+                            </div>
+                        )}
+
+                        <form onSubmit={handleSubmit} className="space-y-4">
                     {!isEditing && <label className="block">Owning subscription<select className="w-full border rounded p-2" value={subscriptionId} onChange={e => setSubscriptionId(e.target.value)} required><option value="">Select subscription</option>{subscriptions.map(s => <option disabled={s.usage.monitoring_extensions >= s.entitlement_snapshot.monitoring_extensions} key={s.id} value={s.id}>{s.plan_name} ({s.subscription_id}) — {Math.max(0, s.entitlement_snapshot.monitoring_extensions - s.usage.monitoring_extensions)} available</option>)}</select></label>}
                     {/* User Selection Dropdown */}
                     <div>
@@ -196,6 +209,8 @@ const MonitoringExtensionModal = ({
                         </button>
                     </div>
                 </form>
+                    </div>
+                </div>
             </div>
         </div>
     );

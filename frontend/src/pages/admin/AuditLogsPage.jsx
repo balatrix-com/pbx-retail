@@ -98,7 +98,6 @@ const AuditLogsPage = () => {
                     subtitle={`Events on page ${page} of ${totalPages}`}
                     icon={Shield}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -107,7 +106,6 @@ const AuditLogsPage = () => {
                     subtitle={`${categories.length} total monitored categories`}
                     icon={Target}
                     color="purple"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard

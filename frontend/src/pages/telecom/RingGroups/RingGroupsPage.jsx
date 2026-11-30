@@ -122,7 +122,6 @@ function RingGroupsPage() {
                     subtitle="Active groups"
                     icon={Users}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -131,7 +130,6 @@ function RingGroupsPage() {
                     subtitle="Blast ring"
                     icon={Zap}
                     color="emerald"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -140,7 +138,6 @@ function RingGroupsPage() {
                     subtitle="Tiered hunting"
                     icon={Layers}
                     color="purple"
-                    trend="+5%"
                     trendUp={true}
                 />
                 <CreativeStatCard

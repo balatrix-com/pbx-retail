@@ -55,7 +55,7 @@ const TopNavbar = ({ inline = false }) => {
     const handleMouseLeave = () => {
         closeTimeoutRef.current = setTimeout(() => {
             setActiveMenu(null);
-        }, 200);
+        }, 80);
     };
 
     // Close open dropdown on outside click
@@ -334,26 +334,25 @@ const TopNavbar = ({ inline = false }) => {
 
                 {/* Dropdown Flyout Panel */}
                 {activeMenu && (
-                    <div
-                        className="fixed left-4 right-4 sm:left-6 sm:right-6 top-16 pt-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
-                        onMouseEnter={() => handleMouseEnter(activeMenu)}
-                        onMouseLeave={handleMouseLeave}
-                    >
-                        <div className="max-w-7xl mx-auto rounded-3xl bg-white/95 dark:bg-[#0f1118]/95 border border-gray-200/90 dark:border-white/15 shadow-2xl p-6 sm:p-7 backdrop-blur-2xl">
+                    <div className="fixed left-4 right-4 sm:left-6 sm:right-6 top-16 z-50 pointer-events-none animate-in fade-in slide-in-from-top-1 duration-150">
+                        <div
+                            className="max-w-7xl mx-auto pt-2 pointer-events-auto"
+                            onMouseEnter={() => handleMouseEnter(activeMenu)}
+                            onMouseLeave={handleMouseLeave}
+                        >
+                            <div className="rounded-3xl bg-white/95 dark:bg-[#0f1118]/95 border border-gray-200/90 dark:border-white/15 shadow-2xl p-6 sm:p-7 backdrop-blur-2xl">
                             {/* Grid of all categories and their sub-items */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-7 divide-y sm:divide-y-0 sm:divide-x divide-gray-100 dark:divide-white/5">
                                 {navItems.filter(item => item.hasSubmenu).map((cat, idx) => {
                                     const CatIcon = cat.icon;
                                     const isAnySubActive = cat.subItems.some(sub => location.pathname.startsWith(sub.href));
-                                    const isCurrentHighlighted = activeMenu === cat.name;
                                     const isWideColumn = cat.subItems.length > 6;
 
                                     return (
                                         <div
                                             key={cat.name}
                                             className={clsx(
-                                                "flex flex-col gap-3 rounded-2xl transition-all",
-                                                isCurrentHighlighted && "bg-teal-50/40 dark:bg-teal-950/20 p-3 -m-3 sm:p-3.5 sm:-m-3.5",
+                                                "flex flex-col gap-3",
                                                 isWideColumn ? "lg:col-span-4" : "lg:col-span-2",
                                                 idx > 0 && "sm:pl-7 pt-4 sm:pt-0"
                                             )}
@@ -362,17 +361,14 @@ const TopNavbar = ({ inline = false }) => {
                                             <div className="flex items-center gap-2.5 pb-2.5 border-b border-gray-100 dark:border-white/10">
                                                 <div className={clsx(
                                                     "h-8 w-8 rounded-xl flex items-center justify-center transition-colors shadow-2xs shrink-0",
-                                                    isAnySubActive || isCurrentHighlighted
+                                                    isAnySubActive
                                                         ? "bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300"
                                                         : "bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-gray-400"
                                                 )}>
                                                     {CatIcon && <CatIcon className="h-4 w-4" />}
                                                 </div>
                                                 <div className="flex flex-col min-w-0">
-                                                    <span className={clsx(
-                                                        "text-xs sm:text-[13px] font-black uppercase tracking-wider truncate",
-                                                        isCurrentHighlighted ? "text-teal-800 dark:text-teal-200" : "text-gray-900 dark:text-white"
-                                                    )}>
+                                                    <span className="text-xs sm:text-[13px] font-black uppercase tracking-wider text-gray-900 dark:text-white truncate">
                                                         {cat.name}
                                                     </span>
                                                     <span className="text-[10px] font-extrabold text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-0.5">
@@ -424,6 +420,7 @@ const TopNavbar = ({ inline = false }) => {
                                     );
                                 })}
                             </div>
+                        </div>
                         </div>
                     </div>
                 )}

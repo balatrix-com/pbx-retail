@@ -433,7 +433,6 @@ const CdrsPage = () => {
                     subtitle="Calls in selected interval"
                     icon={PhoneCall}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -442,7 +441,6 @@ const CdrsPage = () => {
                     subtitle="Accumulated billable talk time"
                     icon={Clock}
                     color="purple"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -451,7 +449,6 @@ const CdrsPage = () => {
                     subtitle="Connection success ratio"
                     icon={TrendingUp}
                     color="emerald"
-                    trend="+5%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -460,7 +457,6 @@ const CdrsPage = () => {
                     subtitle="Carrier fees & recording cost"
                     icon={DollarSign}
                     color="teal"
-                    trend="+10%"
                     trendUp={true}
                 />
             </div>

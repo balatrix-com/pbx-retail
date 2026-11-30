@@ -131,7 +131,6 @@ const UserManagement = () => {
                     subtitle="System administrators"
                     icon={Shield}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -140,7 +139,6 @@ const UserManagement = () => {
                     subtitle="Support staff"
                     icon={Users}
                     color="purple"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -149,7 +147,6 @@ const UserManagement = () => {
                     subtitle="Active accounts"
                     icon={UserPlus}
                     color="emerald"
-                    trend="+5%"
                     trendUp={true}
                 />
                 <CreativeStatCard

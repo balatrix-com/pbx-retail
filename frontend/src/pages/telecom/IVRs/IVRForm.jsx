@@ -4,6 +4,7 @@ import { Trash2, Plus, ArrowRight, CornerDownRight, Settings, PhoneForwarded, Lo
 import api from '../../../services/api';
 import VisualIVRFlow from '../../../components/telecom/VisualIVRFlow';
 import InteractiveIVRBuilder from '../../../components/telecom/InteractiveIVRBuilder';
+import CreativeFormSidebar from '../../../components/common/CreativeFormSidebar';
 
 function IVRForm() {
     const navigate = useNavigate();
@@ -529,22 +530,26 @@ function IVRForm() {
     }
 
     return (
-        <div className="space-y-8 max-w-5xl mx-auto pb-12">
-            <div className="flex items-center space-x-4 mb-2">
-                <button
-                    onClick={() => navigate('/telecom/ivrs')}
-                    className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors focus:outline-none"
-                    aria-label="Back to IVRs"
-                >
-                    <ArrowLeft className="h-5 w-5" />
-                </button>
-                <div>
-                    <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">
-                        {isEditMode ? 'Edit IVR Menu' : 'Create IVR Menu'}
-                    </h1>
-                    <p className="text-gray-500 mt-1 font-medium">Design call routing flow and prompts.</p>
-                </div>
-            </div>
+        <div className="space-y-6 max-w-6xl mx-auto pb-12">
+            <button
+                onClick={() => navigate('/telecom/ivrs')}
+                className="inline-flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white transition-colors focus:outline-none cursor-pointer"
+                aria-label="Back to IVRs"
+            >
+                <ArrowLeft className="h-4 w-4" />
+                <span>Back to IVRs</span>
+            </button>
+
+            <div className="bg-white dark:bg-[#0c0e17] rounded-3xl shadow-xl border border-slate-200/80 dark:border-white/10 overflow-hidden flex flex-col lg:flex-row">
+                <CreativeFormSidebar
+                    icon={GitMerge}
+                    title={isEditMode ? 'Edit IVR Menu' : 'Create IVR Menu'}
+                    subtitle="Design automated call routing flows, key presses, and audio prompts."
+                    badge="IVR Builder"
+                    className="lg:w-72"
+                />
+
+                <div className="flex-1 min-w-0 p-6 sm:p-8 space-y-6">
 
             {error && (
                 <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600 font-medium shadow-sm">
@@ -770,6 +775,8 @@ function IVRForm() {
                     </button>
                 </div>
             </form>
+                </div>
+            </div>
         </div>
     );
 }

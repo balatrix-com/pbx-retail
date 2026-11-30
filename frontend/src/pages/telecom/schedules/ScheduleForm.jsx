@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Save, Clock, CalendarDays, Route } from 'lucide-react';
 import api from '../../../services/api';
+import CreativeFormSidebar from '../../../components/common/CreativeFormSidebar';
 
 const ScheduleForm = () => {
     const navigate = useNavigate();
@@ -217,20 +218,25 @@ const ScheduleForm = () => {
     }
 
     return (
-        <div className="max-w-3xl mx-auto pb-12 p-6">
+        <div className="max-w-5xl mx-auto pb-12 p-6">
             <button
                 onClick={() => navigate('/telecom/schedules')}
-                className="flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-gray-900 mb-6 transition-colors focus:outline-none"
+                className="flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white mb-5 transition-colors focus:outline-none cursor-pointer"
             >
-                <ArrowLeft size={20} />
+                <ArrowLeft size={18} />
                 Back to Schedules
             </button>
 
-            <div className="bg-white rounded-2xl shadow-sm ring-1 ring-gray-200 overflow-hidden">
-                <div className="px-6 py-5 border-b border-gray-100 bg-gray-50/50">
-                    <h1 className="text-2xl font-bold text-gray-900">{isEditMode ? 'Edit Schedule' : 'Create Schedule'}</h1>
-                    <p className="text-sm font-medium text-gray-500 mt-1">Configure time-based routing for different times of day</p>
-                </div>
+            <div className="bg-white dark:bg-[#0c0e17] rounded-3xl shadow-xl border border-slate-200/80 dark:border-white/10 overflow-hidden flex flex-col lg:flex-row">
+                <CreativeFormSidebar
+                    icon={Clock}
+                    title={isEditMode ? 'Edit Schedule' : 'Create Schedule'}
+                    subtitle="Configure time-based routing rules for different hours and days."
+                    badge="Operational Schedule"
+                    className="lg:w-72"
+                />
+
+                <div className="flex-1 min-w-0">
 
                 {error && (
                     <div className="mx-6 mt-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl flex justify-between items-center text-sm font-medium">
@@ -473,6 +479,7 @@ const ScheduleForm = () => {
                         </button>
                     </div>
                 </form>
+                </div>
             </div>
         </div>
     );

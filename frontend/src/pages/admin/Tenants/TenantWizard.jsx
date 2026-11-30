@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import api from '../../../services/api';
 import { subscriptionService } from '../../../services/subscription.service';
+import CreativeFormSidebar from '../../../components/common/CreativeFormSidebar';
 
 const STEPS = [
     { number: 1, title: 'Company Info', icon: Building2 },
@@ -936,43 +937,21 @@ const TenantWizard = ({ onClose, onSuccess }) => {
                 }
             `}</style>
             
-            <div className="bg-[#f8fafc] dark:bg-[#07090e] rounded-3xl shadow-2xl w-full max-w-5xl h-[88vh] max-h-[820px] overflow-hidden flex flex-col border border-slate-200/80 dark:border-white/10 ring-1 ring-black/5 dark:ring-white/5 transition-all">
-                {/* Header Banner */}
-                <div className="relative overflow-hidden bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 dark:from-[#081816] dark:via-[#0c2621] dark:to-[#081816] px-6 py-4 text-white border-b border-teal-500/30 dark:border-teal-500/20 shrink-0">
-                    <div className="absolute top-0 right-0 -mt-10 -mr-10 w-72 h-72 rounded-full bg-white/10 dark:bg-teal-500/10 blur-2xl pointer-events-none" />
-                    <div className="relative z-10 flex items-center justify-between gap-4">
-                        <div className="flex items-center gap-3">
-                            <div className="h-10 w-10 rounded-2xl bg-white/15 dark:bg-teal-500/20 backdrop-blur-md border border-white/20 dark:border-teal-400/30 flex items-center justify-center shadow-lg text-white shrink-0">
-                                <Building2 size={20} className="text-white" />
-                            </div>
-                            <div>
-                                <div className="flex items-center gap-2">
-                                    <h2 className="text-lg sm:text-xl font-black tracking-tight text-white font-display">
-                                        New Tenant Provisioning
-                                    </h2>
-                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold font-mono uppercase tracking-wider bg-white/20 text-white border border-white/25">
-                                        Step {currentStep} of 3
-                                    </span>
-                                </div>
-                                <p className="text-teal-100/90 dark:text-teal-200/80 text-[11px] font-medium font-sans mt-0.5">
-                                    Configure customer identity, seed wallet float, and assign telecom packages
-                                </p>
-                            </div>
-                        </div>
-                        <button
-                            onClick={onClose}
-                            disabled={loading}
-                            className="rounded-xl p-2 text-white/80 hover:text-white hover:bg-white/20 transition-all focus:outline-none cursor-pointer disabled:opacity-40"
-                            title="Close Wizard"
-                        >
-                            <X size={18} />
-                        </button>
-                    </div>
-                </div>
+            <div className="bg-[#f8fafc] dark:bg-[#07090e] rounded-3xl shadow-2xl w-full max-w-6xl h-[88vh] max-h-[820px] overflow-hidden flex flex-col md:flex-row border border-slate-200/80 dark:border-white/10 ring-1 ring-black/5 dark:ring-white/5 transition-all">
+                {/* Left Visual Pedestal Sidebar */}
+                <CreativeFormSidebar
+                    icon={Building2}
+                    title="New Tenant Provisioning"
+                    subtitle="Configure customer identity, seed wallet float, and assign telecom packages."
+                    badge={`Step ${currentStep} of 3`}
+                    className="md:w-72"
+                />
 
-                {/* Horizontal Segmented Stepper */}
-                <div className="bg-white/95 dark:bg-[#0b0d14]/95 border-b border-slate-200/80 dark:border-white/10 px-6 py-2.5 shrink-0 backdrop-blur-md select-none">
-                    <div className="flex items-center justify-between max-w-xl mx-auto gap-3">
+                {/* Right Main Wizard Column */}
+                <div className="flex-1 flex flex-col min-w-0 min-h-0">
+                    {/* Horizontal Segmented Stepper with Close Button */}
+                    <div className="bg-white/95 dark:bg-[#0b0d14]/95 border-b border-slate-200/80 dark:border-white/10 px-6 py-3 shrink-0 backdrop-blur-md select-none flex items-center justify-between gap-4">
+                        <div className="flex items-center justify-between max-w-xl flex-1 gap-3">
                         {STEPS.map((step, idx) => {
                             const Icon = step.icon;
                             const isActive = currentStep === step.number;
@@ -1020,8 +999,16 @@ const TenantWizard = ({ onClose, onSuccess }) => {
                                 </React.Fragment>
                             );
                         })}
+                        </div>
+                        <button
+                            onClick={onClose}
+                            disabled={loading}
+                            className="rounded-xl p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-all focus:outline-none cursor-pointer disabled:opacity-40 shrink-0"
+                            title="Close Wizard"
+                        >
+                            <X size={18} />
+                        </button>
                     </div>
-                </div>
 
                 {/* Content Canvas (Scrollable area) */}
                 <div ref={contentRef} className="p-5 sm:p-6 flex-1 min-h-0 overflow-y-auto bg-[#f8fafc] dark:bg-[#06080d]">
@@ -1128,6 +1115,7 @@ const TenantWizard = ({ onClose, onSuccess }) => {
                             </button>
                         )}
                     </div>
+                </div>
                 </div>
             </div>
         </div>

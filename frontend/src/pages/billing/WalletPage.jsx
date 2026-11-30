@@ -173,7 +173,6 @@ const WalletPage = () => {
                     subtitle={`${subscription?.limits?.extensions || 0} Exts • ${intelligence.usage.usedMins}/${intelligence.usage.totalMins} Mins`}
                     icon={RefreshCw}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -191,7 +190,6 @@ const WalletPage = () => {
                     subtitle="Based on last 7 days activity"
                     icon={TrendingDown}
                     color="purple"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard

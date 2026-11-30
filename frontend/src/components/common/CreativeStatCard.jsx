@@ -39,7 +39,7 @@ const CreativeStatCard = ({
     subtitle,
     icon: Icon,
     color = 'blue',
-    trend = '+12%',
+    trend = null,
     trendUp = true,
     badgeText,
     onClick,
@@ -52,7 +52,7 @@ const CreativeStatCard = ({
         <div
             onClick={onClick}
             className={clsx(
-                "relative group isolate select-none transition-all duration-300 py-3 pl-3 pr-2",
+                "relative group isolate select-none transition-all duration-300 py-2",
                 onClick && "cursor-pointer active:scale-[0.98]",
                 className
             )}
@@ -83,35 +83,21 @@ const CreativeStatCard = ({
                 {/* Internal top glass specular highlight */}
                 <div className="absolute top-0 inset-x-12 h-[1px] bg-gradient-to-r from-transparent via-slate-300/40 dark:via-white/20 to-transparent pointer-events-none" />
 
-                {/* Left Floating 3D Teardrop / Petal Badge */}
-                <div className="relative -ml-8 sm:-ml-9 shrink-0 flex items-center justify-center z-10">
-                    {/* Atmospheric glow behind petal */}
-                    <div
-                        className="absolute inset-0 rounded-[50%_50%_50%_18%] blur-lg opacity-65 dark:opacity-80 group-hover:opacity-100 transition-opacity"
-                        style={{ background: variant.darkGlowAura }}
-                    />
-
-                    {/* Teardrop / Petal Body with glossy 3D highlight */}
-                    <div
-                        className={clsx(
-                            "relative w-[68px] h-[68px] sm:w-[74px] sm:h-[74px] rounded-[50%_50%_50%_18%] flex items-center justify-center text-white transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-0.5 overflow-hidden",
-                            "bg-gradient-to-br border border-white/50 ring-1 ring-inset ring-white/30",
-                            variant.hexBg,
-                            variant.hexShadow
-                        )}
-                    >
-                        {/* Internal glossy sheen */}
-                        <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-black/15 pointer-events-none" />
-                        <div className="absolute top-1.5 left-3 w-6 h-3 rounded-full bg-white/45 blur-[1px] -rotate-12 pointer-events-none" />
-
-                        {Icon && (
-                            <Icon className="relative z-10 w-7 h-7 sm:w-8 sm:h-8 text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)] stroke-[2.2]" />
-                        )}
-                    </div>
+                {/* Clean Simple Icon Badge */}
+                <div
+                    className={clsx(
+                        "w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shrink-0 flex items-center justify-center text-white transition-transform duration-200 group-hover:scale-105 shadow-sm",
+                        "bg-gradient-to-br",
+                        variant.hexBg
+                    )}
+                >
+                    {Icon && (
+                        <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-white stroke-[2]" />
+                    )}
                 </div>
 
                 {/* Stat Content: Label on top, Big Bold Numeric Value below */}
-                <div className="ml-3 sm:ml-4 flex-1 min-w-0 pr-8">
+                <div className="ml-4 flex-1 min-w-0 pr-8">
                     <div className="flex items-center gap-2">
                         <span className="text-[11px] sm:text-[12px] font-semibold text-slate-500 dark:text-slate-300/90 tracking-wider truncate font-mono">
                             {title}

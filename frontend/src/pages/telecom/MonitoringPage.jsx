@@ -380,7 +380,6 @@ const MonitoringPage = () => {
                     icon={PhoneCall}
                     color="blue"
                     badgeText="in speech"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -390,7 +389,6 @@ const MonitoringPage = () => {
                     icon={Activity}
                     color="amber"
                     badgeText="alerting"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -399,7 +397,6 @@ const MonitoringPage = () => {
                     subtitle="Concurrent telemetry channels"
                     icon={Radio}
                     color="purple"
-                    trend="+5%"
                     trendUp={true}
                 />
                 <CreativeStatCard

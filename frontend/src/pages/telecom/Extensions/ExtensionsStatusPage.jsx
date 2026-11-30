@@ -79,7 +79,6 @@ const ExtensionsStatusPage = () => {
                     subtitle="Active registrations"
                     icon={Radio}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -88,7 +87,6 @@ const ExtensionsStatusPage = () => {
                     subtitle="SIP endpoints"
                     icon={Phone}
                     color="purple"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard

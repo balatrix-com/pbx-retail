@@ -197,7 +197,6 @@ function ExtensionsPage() {
                     subtitle="Configured lines"
                     icon={Radio}
                     color="blue"
-                    trend="+12%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -206,7 +205,6 @@ function ExtensionsPage() {
                     subtitle="Active rules"
                     icon={PhoneCall}
                     color="purple"
-                    trend="+8%"
                     trendUp={true}
                 />
                 <CreativeStatCard
@@ -215,7 +213,6 @@ function ExtensionsPage() {
                     subtitle="Linked to groups"
                     icon={Users}
                     color="teal"
-                    trend="+10%"
                     trendUp={true}
                 />
                 <CreativeStatCard

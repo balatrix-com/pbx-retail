@@ -17,26 +17,33 @@ const SubscriptionsPage = () => {
     };
 
     return (
-        <div className="p-4 sm:p-8 max-w-7xl mx-auto space-y-8 animate-in fade-in duration-300">
-            {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div>
-                    <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white flex items-center gap-2.5">
-                        <CreditCard className="h-8 w-8 text-primary-600" />
-                        Subscriptions Management
-                    </h1>
-                    <p className="text-gray-500 dark:text-slate-400 mt-1 font-medium text-sm md:text-base">
-                        View and manage active tenant subscriptions and recurring services
-                    </p>
-                </div>
-                <div className="flex items-center gap-3">
-                    <button
-                        onClick={handleRefreshAll}
-                        className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-bold text-gray-700 dark:text-slate-200 shadow-xs ring-1 ring-inset ring-gray-300 dark:ring-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800 transition-all"
-                    >
-                        <RefreshCw size={16} />
-                        Refresh Overview
-                    </button>
+        <div className="w-full pb-16 space-y-7 max-w-7xl mx-auto animate-in fade-in duration-300">
+            {/* Hero Header Banner */}
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-8 text-white shadow-xl shadow-teal-900/15">
+                <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+                <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                    <div className="space-y-1.5 max-w-2xl">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold tracking-wide border border-white/20">
+                            <CreditCard size={14} className="text-teal-200" />
+                            <span>Tenant Billing & Recurring Services</span>
+                        </div>
+                        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display">
+                            Subscriptions Management
+                        </h1>
+                        <p className="text-teal-100 text-xs sm:text-sm font-medium">
+                            View and manage active tenant subscriptions, quotas, and recurring billing lines across the platform.
+                        </p>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                        <button
+                            onClick={handleRefreshAll}
+                            className="inline-flex justify-center items-center gap-2 rounded-2xl bg-white hover:bg-teal-50 px-5 py-3 text-xs font-bold text-teal-800 shadow-lg shadow-black/10 transition-all active:scale-95 cursor-pointer w-full sm:w-auto"
+                        >
+                            <RefreshCw size={15} className="text-teal-700" />
+                            <span>Refresh Overview</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 

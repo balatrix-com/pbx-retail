@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Loader2, ArrowLeft, Settings as SettingsIcon, PhoneForwarded, Hash, Key, Mail } from 'lucide-react';
 import api from '../../../services/api';
 import { telecomService } from '../../../services/telecom.service';
+import CreativeFormSidebar from '../../../components/common/CreativeFormSidebar';
 
 function ExtensionVoicemailPanel({ extensionId, extensionName, forwardAllEnabled }) {
     const navigate = useNavigate();
@@ -250,22 +251,26 @@ function ExtensionForm() {
     }
 
     return (
-        <div className="space-y-6 max-w-5xl mx-auto pb-12">
-            <div className="flex items-center space-x-4 mb-2">
-                <button
-                    onClick={() => navigate('/telecom/extensions')}
-                    className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors focus:outline-none"
-                    aria-label="Back to Extensions"
-                >
-                    <ArrowLeft className="h-5 w-5" />
-                </button>
-                <div>
-                    <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">
-                        {isEditMode ? 'Edit Extension' : 'Create Extension'}
-                    </h1>
-                    <p className="text-gray-500 mt-1 font-medium">Configure SIP account details and routing rules.</p>
-                </div>
-            </div>
+        <div className="space-y-6 max-w-6xl mx-auto pb-12">
+            <button
+                onClick={() => navigate('/telecom/extensions')}
+                className="inline-flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white transition-colors focus:outline-none cursor-pointer"
+                aria-label="Back to Extensions"
+            >
+                <ArrowLeft className="h-4 w-4" />
+                <span>Back to Extensions</span>
+            </button>
+
+            <div className="bg-white dark:bg-[#0c0e17] rounded-3xl shadow-xl border border-slate-200/80 dark:border-white/10 overflow-hidden flex flex-col lg:flex-row">
+                <CreativeFormSidebar
+                    icon={SettingsIcon}
+                    title={isEditMode ? 'Edit Extension' : 'Create Extension'}
+                    subtitle="Configure SIP account credentials, caller ID, and call routing rules."
+                    badge="SIP Extension"
+                    className="lg:w-72"
+                />
+
+                <div className="flex-1 min-w-0 p-6 sm:p-8 space-y-6">
 
             {error && (
                 <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600 font-medium">
@@ -552,6 +557,8 @@ function ExtensionForm() {
                 </div>
             </form>
             {isEditMode && <ExtensionVoicemailPanel extensionId={id} extensionName={formData.name} forwardAllEnabled={formData.forwardAllEnabled} />}
+                </div>
+            </div>
         </div>
     );
 }
