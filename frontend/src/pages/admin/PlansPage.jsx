@@ -167,8 +167,8 @@ const PlansPage = () => {
             {activeTab === 'plans' && (
                 <div className="space-y-6">
                     {/* Active Subscription & Purchasing Power Banner */}
-                    <div className="rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-teal-200/70 dark:border-white/10 shadow-sm p-6 sm:p-7 backdrop-blur-sm">
-                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div className="rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-teal-200/70 dark:border-white/10 shadow-sm p-5 sm:p-7 backdrop-blur-sm">
+                        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
                             <div className="space-y-2">
                                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-[11px] font-extrabold uppercase text-teal-700 dark:text-teal-400 tracking-wider">
                                     <CheckCircle2 className="h-3.5 w-3.5 text-teal-600" /> Active Subscription
@@ -203,7 +203,7 @@ const PlansPage = () => {
                                         {subscription?.limits?.monitoring_extensions ?? subscription?.limits?.maxMonitoringExtensions ?? 0}
                                     </span>
                                 </div>
-                                <div className="px-4.5 py-3 rounded-2xl bg-gradient-to-br from-teal-50 to-emerald-50 dark:from-teal-950/60 dark:to-emerald-950/60 border border-teal-200 dark:border-teal-800">
+                                <div className="px-4 py-3 rounded-2xl bg-gradient-to-br from-teal-50 to-emerald-50 dark:from-teal-950/60 dark:to-emerald-950/60 border border-teal-200 dark:border-teal-800">
                                     <span className="text-[10px] font-extrabold text-teal-800 dark:text-teal-300 uppercase tracking-wider block flex items-center gap-1">
                                         <WalletIcon className="h-3.5 w-3.5 text-teal-600" /> Purchasing Power
                                     </span>

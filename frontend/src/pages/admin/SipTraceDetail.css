@@ -196,6 +196,13 @@
   .pbx-sip-summary { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (max-height: 700px) {
+  .pbx-sip-detail-layer { padding: 8px; }
+  .pbx-sip-detail-header { min-height: 60px; padding: 10px 18px; }
+  .pbx-sip-detail-header h2 { font-size: 18px; }
+  .pbx-sip-summary > div { min-height: 50px; padding: 8px 14px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pbx-sip-detail-layer { backdrop-filter: none; }
 }

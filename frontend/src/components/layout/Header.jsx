@@ -41,9 +41,9 @@ const Header = () => {
         <>
             <header className="w-full bg-white/95 dark:bg-[#0c0d12]/95 backdrop-blur-xl sticky top-0 z-40 border-b border-primary-200/60 dark:border-white/10 transition-all shadow-2xs">
                 {/* Top Row: Brand, Company/Role Badges & Telemetry / User Controls */}
-                <div className="flex h-14 w-full items-center justify-between px-3 sm:px-4 md:px-6 gap-2 sm:gap-4">
+                <div className="flex h-14 w-full items-center justify-between px-3 sm:px-4 xl:px-6 gap-2 sm:gap-3 xl:gap-4">
                     {/* Left Area: Mobile Menu Toggle, Logo & Company / Role Badges */}
-                    <div className="flex items-center min-w-0 shrink-0">
+                    <div className="flex items-center min-w-0 max-w-[44vw] md:max-w-[34vw] lg:max-w-[36vw] xl:max-w-none shrink">
                         <button
                             type="button"
                             onClick={() => setMobileMenuOpen(prev => !prev)}
@@ -95,11 +95,11 @@ const Header = () => {
                     </div>
 
                     {/* Center Area: Quick Search / Command Palette Trigger */}
-                    <div className="hidden md:flex flex-1 justify-center px-2 lg:px-6 max-w-xl mx-auto">
+                    <div className="hidden md:flex flex-1 min-w-0 justify-center px-1 lg:px-3 xl:px-6 max-w-[230px] lg:max-w-xs xl:max-w-md 2xl:max-w-xl mx-auto">
                         <button
                             type="button"
                             onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))}
-                            className="w-full flex items-center justify-between gap-3 px-3.5 py-1.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] hover:bg-white dark:hover:bg-white/[0.08] border border-slate-200/80 dark:border-white/10 hover:border-primary-400/60 dark:hover:border-primary-500/40 text-slate-500 dark:text-slate-400 transition-all duration-200 shadow-2xs group cursor-pointer"
+                            className="w-full flex items-center justify-between gap-2 px-2.5 lg:px-3.5 py-1.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] hover:bg-white dark:hover:bg-white/[0.08] border border-slate-200/80 dark:border-white/10 hover:border-primary-400/60 dark:hover:border-primary-500/40 text-slate-500 dark:text-slate-400 transition-all duration-200 shadow-2xs group cursor-pointer"
                             title="Quick Search (Ctrl+K)"
                         >
                             <div className="flex items-center gap-2.5 min-w-0">
@@ -141,8 +141,8 @@ const Header = () => {
                     )}
 
                     {/* Live Metrics Telemetry Pill */}
-                    <div className="hidden lg:flex items-center gap-1.5 px-2 py-1 rounded-xl bg-gray-50/80 dark:bg-white/[0.03] border border-gray-200/80 dark:border-white/10 shadow-2xs text-xs font-medium">
-                        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg">
+                    <div className="hidden lg:flex items-center gap-1 xl:gap-1.5 px-1.5 xl:px-2 py-1 rounded-xl bg-gray-50/80 dark:bg-white/[0.03] border border-gray-200/80 dark:border-white/10 shadow-2xs text-xs font-medium shrink-0">
+                        <div className="flex items-center gap-1 xl:gap-1.5 px-1.5 xl:px-2 py-0.5 rounded-lg">
                             <span className="relative flex h-2 w-2">
                                 {socketStatus === 'connected' && activeCallsCount > 0 && <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>}
                                 <span className={`relative inline-flex rounded-full h-2 w-2 ${socketStatus === 'connected' ? (activeCallsCount > 0 ? 'bg-emerald-500' : 'bg-emerald-400') : 'bg-gray-400'}`}></span>

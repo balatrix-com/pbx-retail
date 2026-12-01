@@ -21,7 +21,7 @@ const CreativeFormSidebar = ({
     return (
         <div
             className={clsx(
-                "relative overflow-hidden flex flex-col justify-center p-4 sm:p-5 md:p-6 lg:p-8 select-none shrink-0",
+                "relative overflow-x-hidden overflow-y-auto flex flex-col justify-center p-4 sm:p-5 md:p-6 lg:p-8 select-none shrink-0",
                 "bg-gradient-to-br from-primary-100/90 via-primary-50/75 to-emerald-100/80",
                 "dark:from-primary-950/75 dark:via-[#0c101c] dark:to-emerald-950/55",
                 isLgSplit

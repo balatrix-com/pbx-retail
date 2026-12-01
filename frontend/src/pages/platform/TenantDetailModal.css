@@ -1,7 +1,7 @@
 .tenant-detail-modal {
     width: 800px;
     max-width: 95vw;
-    max-height: 90vh;
+    max-height: 92dvh;
     display: flex;
     flex-direction: column;
     padding: 0;

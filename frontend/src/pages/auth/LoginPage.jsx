@@ -95,11 +95,11 @@ const LoginPage = () => {
                     style={{ animationDuration: '6s' }}
                 />
 
-                <div className="relative z-10 p-12 max-w-lg text-white">
-                    <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-tight mt-10">
+                <div className="relative z-10 p-8 xl:p-12 max-w-lg text-white">
+                    <h1 className="text-3xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight mb-4 xl:mb-6 leading-tight mt-2 xl:mt-10">
                         Command your infrastructure with precision.
                     </h1>
-                    <p className="text-lg text-primary-100 font-medium mb-12 leading-relaxed">
+                    <p className="text-base xl:text-lg text-primary-100 font-medium mb-8 xl:mb-12 leading-relaxed">
                         Welcome to the next generation of telecom management. Seamless, secure, and infinitely scalable.
                     </p>
 
@@ -118,15 +118,15 @@ const LoginPage = () => {
             </div>
 
             {/* Right Panel - Login Form */}
-            <div className="flex-1 flex flex-col justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-20 xl:px-24 bg-white lg:bg-transparent shadow-2xl lg:shadow-none z-10">
+            <div className="flex-1 flex flex-col justify-center py-6 lg:py-8 xl:py-12 px-4 sm:px-6 lg:px-12 xl:px-24 bg-white lg:bg-transparent shadow-2xl lg:shadow-none z-10">
                 <div className="mx-auto w-full max-w-sm lg:max-w-md">
-                    <div className="mb-8 sm:mb-10 text-center lg:text-left flex flex-col items-center lg:items-start">
+                    <div className="mb-5 sm:mb-7 xl:mb-10 text-center lg:text-left flex flex-col items-center lg:items-start">
                         <img
                             src={getMediaUrl(branding.logoMain)}
                             alt={`${branding.name} Command Center`}
-                            className="h-20 sm:h-28 md:h-36 w-auto mb-5 sm:mb-8 lg:mb-10 object-contain bg-transparent"
+                            className="h-16 sm:h-20 lg:h-24 xl:h-32 w-auto mb-4 sm:mb-6 xl:mb-8 object-contain bg-transparent"
                         />
-                        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 mb-2">
+                        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 mb-1.5 sm:mb-2">
                             {showForgotPassword ? 'Reset password' : 'Welcome back'}
                         </h2>
                         <p className="text-sm text-gray-500 font-medium">

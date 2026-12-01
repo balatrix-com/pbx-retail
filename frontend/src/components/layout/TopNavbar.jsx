@@ -277,7 +277,7 @@ const TopNavbar = ({ inline = false }) => {
             )}
             onMouseLeave={handleMouseLeave}
         >
-            <div className={clsx("flex items-center gap-1 sm:gap-2 relative", !inline && "w-full max-w-7xl mx-auto justify-between px-1 md:px-2 py-1.5 overflow-x-auto no-scrollbar")}>
+            <div className={clsx("flex items-center gap-1 xl:gap-2", !inline && "w-full max-w-7xl mx-auto justify-between px-1 md:px-2 py-1.5 overflow-x-auto no-scrollbar")}>
                 {navItems.map((item) => {
                     const Icon = item.icon;
 
@@ -295,17 +295,17 @@ const TopNavbar = ({ inline = false }) => {
                                     type="button"
                                     onClick={() => setActiveMenu(prev => prev === item.name ? null : item.name)}
                                     className={clsx(
-                                        "flex items-center gap-1.5 lg:gap-2 px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-xl text-xs lg:text-sm font-extrabold transition-all duration-200 outline-none whitespace-nowrap cursor-pointer",
+                                        "flex items-center gap-1 lg:gap-1.5 xl:gap-2 px-2 lg:px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-xl text-[11px] lg:text-xs xl:text-[13px] 2xl:text-sm font-extrabold transition-all duration-200 outline-none whitespace-nowrap cursor-pointer",
                                         isSubActive || isThisOpen
                                             ? "bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/40 shadow-xs"
                                             : "text-slate-700 hover:text-slate-900 dark:text-slate-200 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-white/[0.04] border border-transparent"
                                     )}
                                 >
-                                    {Icon && <Icon className="h-4 w-4 shrink-0 opacity-80" />}
+                                    {Icon && <Icon className="h-3.5 w-3.5 xl:h-4 xl:w-4 shrink-0 opacity-80" />}
                                     <span>{item.name}</span>
                                     <ChevronDown
                                         className={clsx(
-                                            "h-3.5 w-3.5 transition-transform duration-200 text-slate-400",
+                                            "h-3 w-3 xl:h-3.5 xl:w-3.5 transition-transform duration-200 text-slate-400 shrink-0",
                                             isThisOpen && "rotate-180 text-teal-600 dark:text-teal-400"
                                         )}
                                     />
@@ -320,48 +320,46 @@ const TopNavbar = ({ inline = false }) => {
                             key={item.name}
                             to={item.href}
                             className={clsx(
-                                "flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-extrabold transition-all duration-200 outline-none whitespace-nowrap shrink-0",
+                                "flex items-center gap-1.5 xl:gap-2 px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-xl text-[11px] lg:text-xs xl:text-sm font-extrabold transition-all duration-200 outline-none whitespace-nowrap shrink-0",
                                 isActive
                                     ? "bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/40 shadow-xs"
                                     : "text-slate-700 hover:text-slate-900 dark:text-slate-200 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-white/[0.04] border border-transparent"
                             )}
                         >
-                            {Icon && <Icon className="h-4 w-4 shrink-0 opacity-80" />}
+                            {Icon && <Icon className="h-3.5 w-3.5 xl:h-4 xl:w-4 shrink-0 opacity-80" />}
                             <span>{item.name}</span>
                         </Link>
                     );
                 })}
+            </div>
 
-                {/* Dropdown Flyout Panel */}
-                {activeMenu && (
-                    <div className={clsx(
-                        "fixed left-4 right-4 sm:left-6 sm:right-6 z-50 pointer-events-none animate-in fade-in slide-in-from-top-1 duration-150",
-                        inline ? "top-16" : "top-[104px]"
-                    )}>
+            {/* Dropdown Flyout Panel - placed outside overflow-x-auto and anchored directly below the sticky header */}
+            {activeMenu && (
+                <div className="absolute top-full left-3 right-3 sm:left-6 sm:right-6 z-50 pointer-events-none animate-in fade-in slide-in-from-top-1 duration-150">
                         <div
-                            className="max-w-7xl mx-auto pt-2 pointer-events-auto"
+                            className="max-w-7xl mx-auto pt-1.5 pointer-events-auto"
                             onMouseEnter={() => handleMouseEnter(activeMenu)}
                             onMouseLeave={handleMouseLeave}
                         >
-                            <div className="rounded-3xl bg-white/95 dark:bg-[#0f1118]/95 border border-gray-200/90 dark:border-white/15 shadow-2xl p-5 sm:p-6 lg:p-7 backdrop-blur-2xl max-h-[calc(100dvh-120px)] overflow-y-auto">
+                            <div className="rounded-3xl bg-white/95 dark:bg-[#0f1118]/95 border border-gray-200/90 dark:border-white/15 shadow-2xl p-4 sm:p-5 lg:p-6 backdrop-blur-2xl max-h-[calc(100dvh-116px)] overflow-y-auto">
                             {/* Grid of all categories and their sub-items */}
                             {(() => {
                                 const submenuCats = navItems.filter(item => item.hasSubmenu);
                                 const hasWideCat = submenuCats.some(c => c.subItems.length > 6);
                                 const gridLayoutClass = !hasWideCat && submenuCats.length === 5
-                                    ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-5"
+                                    ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
                                     : !hasWideCat && submenuCats.length === 4
-                                        ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
-                                        : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-12";
+                                        ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4"
+                                        : "grid-cols-1 sm:grid-cols-2 xl:grid-cols-12";
 
                                 return (
-                            <div className={clsx("grid gap-5 sm:gap-6 lg:gap-7 divide-y sm:divide-y-0 lg:divide-x divide-gray-100 dark:divide-white/5", gridLayoutClass)}>
+                            <div className={clsx("grid gap-5 xl:gap-6 divide-y sm:divide-y-0 xl:divide-x divide-gray-100 dark:divide-white/5", gridLayoutClass)}>
                                 {submenuCats.map((cat, idx) => {
                                     const CatIcon = cat.icon;
                                     const isAnySubActive = cat.subItems.some(sub => location.pathname.startsWith(sub.href));
                                     const isWideColumn = cat.subItems.length > 6;
                                     const colSpanClass = hasWideCat
-                                        ? (isWideColumn ? "lg:col-span-6" : (submenuCats.length <= 3 ? "lg:col-span-3" : "lg:col-span-2"))
+                                        ? (isWideColumn ? "xl:col-span-6" : (submenuCats.length <= 3 ? "xl:col-span-3" : "xl:col-span-2"))
                                         : "";
 
                                     return (
@@ -370,7 +368,7 @@ const TopNavbar = ({ inline = false }) => {
                                             className={clsx(
                                                 "flex flex-col gap-3",
                                                 colSpanClass,
-                                                idx > 0 && "lg:pl-6 pt-4 sm:pt-0"
+                                                idx > 0 && "xl:pl-6 pt-4 sm:pt-0"
                                             )}
                                         >
                                             {/* Column Header */}
@@ -442,7 +440,6 @@ const TopNavbar = ({ inline = false }) => {
                         </div>
                     </div>
                 )}
-            </div>
         </nav>
     );
 };

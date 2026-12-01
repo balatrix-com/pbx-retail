@@ -236,9 +236,9 @@ const GlobalAnalyticsDashboard = () => {
                     </div>
 
                     {/* Main Content Grid */}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
                         {/* Large Chart Area */}
-                        <div className="lg:col-span-8 space-y-6">
+                        <div className="xl:col-span-8 space-y-6">
                             {/* Velocity Chart */}
                             <div className="bg-white dark:bg-[#0c0d12] rounded-2xl p-5 sm:p-6 border border-gray-200/80 dark:border-white/10 shadow-xs relative overflow-hidden group">
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
@@ -351,7 +351,7 @@ const GlobalAnalyticsDashboard = () => {
                         </div>
 
                         {/* Sidebar Column */}
-                        <div className="lg:col-span-4 space-y-6">
+                        <div className="xl:col-span-4 space-y-6">
                             {/* Top DIDs Performance */}
                             <div className="bg-white dark:bg-[#0c0d12] rounded-2xl p-5 sm:p-6 border border-gray-200/80 dark:border-white/10 shadow-xs flex flex-col">
                                 <div className="flex items-center justify-between mb-5">
@@ -442,9 +442,9 @@ const KPICard = ({ title, value, icon: Icon, trend, isUp, subtitle }) => {
                 )}
             </div>
 
-            <div className="mt-4">
-                <p className="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight tabular-nums">{value}</p>
-                {subtitle && <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{subtitle}</p>}
+            <div className="mt-4 min-w-0">
+                <p className="text-2xl xl:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight tabular-nums truncate">{value}</p>
+                {subtitle && <p className="text-xs text-gray-400 dark:text-gray-500 mt-1 truncate">{subtitle}</p>}
             </div>
         </div>
     );

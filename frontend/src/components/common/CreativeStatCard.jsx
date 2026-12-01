@@ -53,6 +53,7 @@ const CreativeStatCard = ({
             onClick={onClick}
             className={clsx(
                 "relative group isolate select-none transition-all duration-300 py-2",
+                trend && "mb-1.5",
                 onClick && "cursor-pointer active:scale-[0.98]",
                 className
             )}
@@ -75,7 +76,7 @@ const CreativeStatCard = ({
             {/* Main Rounded Glass Capsule / Pod: White frosted glass in light mode, Space-dark in dark mode */}
             <div
                 className={clsx(
-                    "relative rounded-[2.5rem] sm:rounded-[3rem] px-5 sm:px-6 py-4 sm:py-5 min-h-[108px] flex items-center transition-all duration-300 backdrop-blur-2xl",
+                    "relative rounded-[2.25rem] xl:rounded-[2.75rem] px-4 sm:px-5 xl:px-6 py-4 xl:py-5 min-h-[100px] xl:min-h-[108px] flex items-center transition-all duration-300 backdrop-blur-2xl",
                     "bg-white/95 dark:bg-[#0a0f1d]/85 shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06)] dark:shadow-[0_15px_35px_-10px_rgba(0,0,0,0.6)] border",
                     variant.podBorder
                 )}
@@ -86,37 +87,37 @@ const CreativeStatCard = ({
                 {/* Clean Simple Icon Badge */}
                 <div
                     className={clsx(
-                        "w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shrink-0 flex items-center justify-center text-white transition-transform duration-200 group-hover:scale-105 shadow-sm",
+                        "w-11 h-11 xl:w-13 xl:h-13 2xl:w-14 2xl:h-14 rounded-2xl shrink-0 flex items-center justify-center text-white transition-transform duration-200 group-hover:scale-105 shadow-sm",
                         "bg-gradient-to-br",
                         variant.hexBg
                     )}
                 >
                     {Icon && (
-                        <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-white stroke-[2]" />
+                        <Icon className="w-5 h-5 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7 text-white stroke-[2]" />
                     )}
                 </div>
 
                 {/* Stat Content: Label on top, Big Bold Numeric Value below */}
-                <div className="ml-4 flex-1 min-w-0 pr-8">
-                    <div className="flex items-center gap-2">
-                        <span className="text-[11px] sm:text-[12px] font-semibold text-slate-500 dark:text-slate-300/90 tracking-wider truncate font-mono">
+                <div className={clsx("ml-3 xl:ml-4 flex-1 min-w-0", actionButton ? "pr-9" : "pr-1")}>
+                    <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="text-[11px] xl:text-[12px] font-semibold text-slate-500 dark:text-slate-300/90 tracking-wider truncate font-mono">
                             {title}
                         </span>
                         {badgeText && (
-                            <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 dark:bg-white/10 dark:text-white dark:border-white/15 font-mono">
+                            <span className="shrink-0 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 dark:bg-white/10 dark:text-white dark:border-white/15 font-mono">
                                 {badgeText}
                             </span>
                         )}
                     </div>
 
                     <div className="mt-0.5 flex items-baseline">
-                        <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight drop-shadow-xs truncate font-display">
+                        <span className="text-xl sm:text-2xl xl:text-[26px] 2xl:text-3xl font-black text-slate-900 dark:text-white tracking-tight drop-shadow-xs truncate font-display">
                             {value}
                         </span>
                     </div>
 
                     {subtitle && (
-                        <p className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400/80 font-medium truncate mt-0.5 font-sans">
+                        <p className="text-[10px] xl:text-[11px] text-slate-500 dark:text-slate-400/80 font-medium truncate mt-0.5 font-sans">
                             {subtitle}
                         </p>
                     )}

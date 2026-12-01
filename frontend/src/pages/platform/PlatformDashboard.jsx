@@ -234,15 +234,15 @@ const PlatformDashboard = () => {
             </header>
 
             {/* Top Metric Cards: Revenue Highlight (Left) + 4 Stat Tiles Grid (Right) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
                 {/* Left Large Card: Monthly telecom revenue with decorative bar chart graphic */}
-                <div className="platform-card-blue bg-gradient-to-br from-primary-100/75 via-primary-50/90 to-emerald-50/70 dark:from-primary-800 dark:to-primary-950 border border-primary-400/40 dark:border-primary-500/25 lg:col-span-6 rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group">
-                    <div className="relative z-10">
+                <div className="platform-card-blue bg-gradient-to-br from-primary-100/75 via-primary-50/90 to-emerald-50/70 dark:from-primary-800 dark:to-primary-950 border border-primary-400/40 dark:border-primary-500/25 xl:col-span-5 rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group">
+                    <div className="relative z-10 pr-24 sm:pr-28">
                         <div className="flex items-center gap-2 text-primary-700 dark:text-primary-300 text-xs sm:text-sm font-bold">
-                            <CreditCard className="h-4 w-4" />
+                            <CreditCard className="h-4 w-4 shrink-0" />
                             <span>Monthly telecom revenue</span>
                         </div>
-                        <div className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-black text-primary-800 dark:text-primary-200 tracking-tight">
+                        <div className="mt-4 text-4xl sm:text-5xl xl:text-6xl font-black text-primary-800 dark:text-primary-200 tracking-tight">
                             ${Number(stats.telecom.monthlyRevenue || 0).toFixed(2)}
                         </div>
                         <div className="mt-3 flex items-center gap-1.5 text-xs font-bold text-primary-700/90 dark:text-primary-300">
@@ -251,7 +251,7 @@ const PlatformDashboard = () => {
                     </div>
 
                     {/* Decorative Bar Chart Visualization on Revenue card matching screenshot */}
-                    <div className="absolute right-4 bottom-3 flex items-end gap-1.5 h-24 pointer-events-none opacity-40 group-hover:opacity-75 transition-opacity">
+                    <div className="absolute right-4 bottom-3 flex items-end gap-1.5 h-20 sm:h-24 pointer-events-none opacity-35 sm:opacity-40 group-hover:opacity-75 transition-opacity">
                         <div className="w-2.5 sm:w-3.5 bg-primary-400/60 rounded-t-md h-[25%]" />
                         <div className="w-2.5 sm:w-3.5 bg-primary-400/70 rounded-t-md h-[40%]" />
                         <div className="w-2.5 sm:w-3.5 bg-primary-400/60 rounded-t-md h-[30%]" />
@@ -261,13 +261,13 @@ const PlatformDashboard = () => {
                         <div className="w-2.5 sm:w-3.5 bg-primary-600 rounded-t-md h-[100%]" />
                     </div>
 
-                    <p className="mt-4 text-xs sm:text-sm text-primary-700/80 dark:text-primary-300/80 font-medium relative z-10">
+                    <p className="mt-4 pr-24 sm:pr-28 text-xs sm:text-sm text-primary-700/80 dark:text-primary-300/80 font-medium relative z-10">
                         from {stats.telecom.activeTenants || 0} active telecom tenants
                     </p>
                 </div>
 
                 {/* Right 2x2 Tiles Grid - Unified Creative Stat Blocks matching screenshot */}
-                <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="xl:col-span-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-2 gap-4">
                     <CreativeStatCard
                         title="Organizations"
                         value={stats.totalTenants}
@@ -309,7 +309,7 @@ const PlatformDashboard = () => {
                 </h2>
 
                 {/* 5 Pipeline Flow Cards with Arrows (DIDs and TFNs separated) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-center">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 items-center">
                     <CreativeStatCard
                         title="DIDs"
                         value={stats.telecom.totalDIDs || 0}
